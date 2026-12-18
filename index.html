@@ -178,7 +178,7 @@
         <section id="integers">
           <h2><span class="section-number">03</span> Integer Representation</h2>
           <h3>3.1. Fundamental Principles</h3>
-          <p>Every numerical value in DFNS, including integers, is represented in fractional form using the separator <code>˧</code>. An integer is written with a denominator of 1. The integer construction rules below determine the expression used for an integer in the numerator or denominator.</p>
+          <p>Every nonzero numerical value in DFNS, including integers, is represented in fractional form using the separator <code>˧</code>. An integer is written with a denominator of 1. Zero is the sole exception and is written simply as <code>0</code>. The integer construction rules below determine the expression used for an integer in the numerator or denominator.</p>
           <p>Every integer from 0 through B is constructed from its corresponding fundamental numeral. Integers greater than B are constructed according to the following rules:</p>
           <ol>
             <li>If the integer is composite, express it as the product of its prime factors.</li>
@@ -200,7 +200,7 @@
           <h2><span class="section-number">04</span> Fractional Representation</h2>
           <h3>4.1. Fundamental Form</h3>
           <p>Every nonzero numerical value, including all integers, is represented by separating the numerator and denominator with the symbol <code>˧</code>. The denominator of an integer is always 1. Zero is the sole exception and is written simply as <code>0</code>.</p>
-          <div class="math-block">\[ \frac{a}{b}\quad\longrightarrow\quad a˧b \qquad n\in\mathbb{Z}:\quad n\longrightarrow n˧1 \]</div>
+          <div class="math-block">\[ \frac{a}{b}\quad\longrightarrow\quad a˧b \qquad n\in\mathbb{Z},\ n\ne0:\quad n\longrightarrow n˧1 \qquad 0\longrightarrow0 \]</div>
           <table>
             <thead><tr><th>Value</th><th>DFNS Representation</th></tr></thead>
             <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>2/5</td><td><code>2˧5</code></td></tr><tr><td>3/4</td><td><code>3˧4</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr></tbody>
@@ -215,7 +215,7 @@
           <div class="math-block">\[ 2˧4\quad\longrightarrow\quad1˧2 \]</div>
           <p>The denominator must evaluate to a positive integer. A zero or negative denominator is invalid. If a fraction is supplied with a negative denominator, move the negative sign to the numerator before reduction. Reduction is mandatory, not optional.</p>
           <h3>4.4. Integers and Zero</h3>
-          <p>Integers are never written without a denominator. Their denominator is always 1.</p>
+          <p>Every nonzero integer is written with denominator 1. Zero is the sole exception and is written without a denominator.</p>
           <ul><li><code>0</code>: zero</li><li><code>1˧1</code>: one</li><li><code>(B+2)˧1</code>: thirteen</li></ul>
         </section>
 
@@ -333,7 +333,7 @@
               <tr><td>Exponentiation Symbol</td><td><code>^</code></td></tr>
               <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, with an explicitly specified positive integer index greater than 1</td></tr>
               <tr><td>Negative Numbers</td><td>Prefix minus sign (<code>-</code>)</td></tr>
-              <tr><td>Fractional Form</td><td>Every numerical value is written as numerator <code>˧</code> denominator. Rational values are reduced; the denominator is positive. Integers and irrational expressions use denominator 1.</td></tr>
+              <tr><td>Fractional Form</td><td>Every nonzero value is written as numerator <code>˧</code> denominator. Rational values are reduced; the denominator is positive. Nonzero integers and irrational expressions use denominator 1. Zero is written simply as <code>0</code>.</td></tr>
               <tr><td>Algebraic Irrationals</td><td>Represented by a normalized minimal polynomial and the selected real root's position in increasing order.</td></tr>
               <tr><td>Transcendental Numbers</td><td>Unique representation is not required. The shortest equivalent valid expression using established mathematical notation is preferred; no new symbols are introduced.</td></tr>
               <tr><td>Integer Construction</td><td>Composite integers use prime factorization; repeated factors are grouped with <code>^</code>, and distinct factors are listed inside parentheses separated by <code>·</code>. Primes greater than B use B plus the difference. Integer values are written over 1, except zero, which is written <code>0</code>.</td></tr>
@@ -349,7 +349,7 @@
         <section id="phonology">
           <h2><span class="section-number">14</span> Phonology and Pronunciation</h2>
           <p>Every DFNS symbol has one fixed pronunciation consisting of exactly one syllable. This applies to all twelve fundamental numerals, the fraction separator, arithmetic operators, radical symbols, the product-list separator, exponentiation, and both parentheses. Symbols are pronounced individually in written order. Parentheses are pronounced and must not be omitted in speech.</p>
-          <p>The pronunciation system is based on Latin phonology. The table below gives the complete pronunciation inventory in IPA. IPA is the sole written form used to document pronunciation; no alternative romanized readings or etymological explanations form part of this specification.</p>
+          <p>The pronunciation system is based on Latin phonology. Fundamental numerals use open syllables, while operators and delimiters use closed syllables. This difference in syllable structure helps distinguish numerals from symbols during speech. No two symbols share the same pronunciation, and distinctions do not depend solely on vowel length or consonant voicing. The table below gives the complete pronunciation inventory in IPA. IPA is the sole written form used to document pronunciation; no alternative romanized readings or etymological explanations form part of this specification.</p>
           <h3>14.1. Fundamental Numerals</h3>
           <table>
             <thead><tr><th>Symbol</th><th>IPA</th></tr></thead>
