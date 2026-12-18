@@ -190,7 +190,7 @@
           <h3>3.2. Examples</h3>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>12</td><td><code>(3 · 2^2)˧1</code></td></tr><tr><td>13</td><td><code>(B+2)˧1</code></td></tr><tr><td>14</td><td><code>(7 · 2)˧1</code></td></tr><tr><td>15</td><td><code>(5 · 3)˧1</code></td></tr><tr><td>20</td><td><code>(5 · 2^2)˧1</code></td></tr><tr><td>22</td><td><code>(B · 2)˧1</code></td></tr><tr><td>25</td><td><code>(5^2)˧1</code></td></tr><tr><td>36</td><td><code>(3^2 · 2^2)˧1</code></td></tr><tr><td>100</td><td><code>(5^2 · 2^2)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr></tbody>
+            <tbody><tr><td>12</td><td><code>(3·2^2)˧1</code></td></tr><tr><td>13</td><td><code>(B+2)˧1</code></td></tr><tr><td>14</td><td><code>(7·2)˧1</code></td></tr><tr><td>15</td><td><code>(5·3)˧1</code></td></tr><tr><td>20</td><td><code>(5·2^2)˧1</code></td></tr><tr><td>22</td><td><code>(B·2)˧1</code></td></tr><tr><td>25</td><td><code>(5^2)˧1</code></td></tr><tr><td>36</td><td><code>(3^2·2^2)˧1</code></td></tr><tr><td>100</td><td><code>(5^2·2^2)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr></tbody>
           </table>
           <p>Rather than representing values as simple sequences of numerals, this method expresses them as algebraic constructions involving multiplication and addition.</p>
         </section>
@@ -210,27 +210,27 @@
           </p>
           <p>The reduced fraction is the canonical representation of a rational value. Other valid arithmetic expressions, including product lists, may evaluate to the same value but are expression forms rather than additional canonical fraction forms.</p>
           <h3>4.3. Fraction Reduction</h3>
-          <p>Every rational value has exactly one canonical fractional representation. The numerator and denominator are reduced to lowest terms, the denominator is positive, and zero is represented only as <code>0˧1</code>. No unreduced fraction is a canonical representation. Equivalent arithmetic expressions may be written as expressions, but they are not alternative canonical representations of the same value.</p>
+          <p>Every rational value has exactly one canonical fractional representation. The numerator and denominator are reduced to lowest terms, the denominator is positive, and zero is represented only as <code>0</code>. No unreduced fraction is a canonical representation. Equivalent arithmetic expressions may be written as expressions, but they are not alternative canonical representations of the same value.</p>
           <div class="math-block">\[ 2˧4\quad\longrightarrow\quad1˧2 \]</div>
           <p>The denominator must evaluate to a positive integer. A zero or negative denominator is invalid. If a fraction is supplied with a negative denominator, move the negative sign to the numerator before reduction. Reduction is mandatory, not optional.</p>
           <h3>4.4. Integers and Zero</h3>
           <p>Integers are never written without a denominator. Their denominator is always 1.</p>
-          <ul><li><code>0˧1</code>: zero</li><li><code>1˧1</code>: one</li><li><code>(B+2)˧1</code>: thirteen</li></ul>
+          <ul><li><code>0</code>: zero</li><li><code>1˧1</code>: one</li><li><code>(B+2)˧1</code>: thirteen</li></ul>
         </section>
 
         <section id="fraction-products">
           <h2><span class="section-number">05</span> Products of Fractions</h2>
           <h3>5.1. The Product Separator <code>·</code></h3>
-          <p>The symbol <code>·</code> is permitted only inside one pair of parentheses that encloses a product list. A product list contains at least two complete numerical expressions, separated by <code>·</code>. Each item is one factor, and the value of the list is the product of its factors. Thus, <code>(a · b · c)</code> means <code>a×b×c</code>. The parentheses are mandatory; <code>a · b</code> outside them is invalid.</p>
+          <p>The symbol <code>·</code> is permitted only inside one pair of parentheses that encloses a product list. A product list contains at least two complete numerical expressions, separated by <code>·</code>. Each item is one factor, and the value of the list is the product of its factors. Thus, <code>(a·b·c)</code> means <code>a×b×c</code>. The parentheses are mandatory; <code>a·b</code> outside them is invalid.</p>
           <p>The separator <code>·</code> is a compact notation for a product list, not a general arithmetic operator. Use <code>×</code> for multiplication in ordinary expressions. A product list may contain integer expressions or fractional expressions, but every item must be a complete expression. A product list is an expression form and need not be the canonical reduced fraction for its value.</p>
-          <div class="example"><span class="example-label">Examples</span><code>(5^4 · 2^4)˧1</code><p>This means <code>(5^4×2^4)˧1</code>, with the two powers multiplied to form the numerator.</p><code>(1˧2 · 1˧3)</code><p>This means <code>(1˧2)×(1˧3)</code>.</p></div>
-          <div class="example"><span class="example-label">Example</span><code>(1˧2 · 1˧3)</code><div class="math-block">\[ \frac12\times\frac13=\frac16 \]</div></div>
+          <div class="example"><span class="example-label">Examples</span><code>(5^4·2^4)˧1</code><p>This means <code>(5^4×2^4)˧1</code>, with the two powers multiplied to form the numerator.</p><code>(1˧2·1˧3)</code><p>This means <code>(1˧2)×(1˧3)</code>.</p></div>
+          <div class="example"><span class="example-label">Example</span><code>(1˧2·1˧3)</code><div class="math-block">\[ \frac12\times\frac13=\frac16 \]</div></div>
           <h3>5.2. Adjacent Parentheses</h3>
           <p>Two parenthesized numerical expressions written consecutively indicate multiplication, with no intervening operator. This rule applies only when the closing parenthesis of the first expression is immediately followed by the opening parenthesis of the second. Whitespace does not change this rule. For clarity, <code>×</code> may always be used instead.</p>
           <div class="example"><span class="example-label">Example</span><code>(1˧2)(1˧3)</code><p>This has the same meaning as the product of one-half and one-third.</p></div>
           <h3>5.3. Distinction from Multiplication</h3>
           <p><code>×</code> performs multiplication wherever an ordinary arithmetic expression requires it. By contrast, <code>·</code> is reserved for separating factors in a parenthesized product list. Both notations express multiplication in value, but they have different syntactic roles.</p>
-          <ul><li><code>a×b</code>: an ordinary multiplication expression.</li><li><code>(a · b)</code>: a parenthesized list of factors, equal in value to <code>a×b</code>.</li></ul>
+          <ul><li><code>a×b</code>: an ordinary multiplication expression.</li><li><code>(a·b)</code>: a parenthesized list of factors, equal in value to <code>a×b</code>.</li></ul>
         </section>
 
         <section id="signs">
@@ -262,10 +262,10 @@
           <ul><li><code>(2˧1)^(3˧1)</code>: two cubed.</li><li><code>(B˧1)^(2˧1)</code>: eleven squared.</li><li><code>((B+2)˧1)^(2˧1)</code>: thirteen squared.</li><li><code>(2˧1)^(-3˧1)</code>: two raised to the power of negative three.</li></ul>
           <h3>8.1. Fundamental Laws</h3>
           <ul><li><code>a^1</code> equals <code>a</code>.</li><li><code>a^0</code> equals <code>1˧1</code> when <code>a</code> is non-zero.</li><li><code>a^(-n)</code> equals the reciprocal of <code>a^n</code> when <code>a</code> is non-zero.</li><li>For a positive integer exponent, <code>a^n</code> means the product of <code>n</code> copies of the base <code>a</code>.</li></ul>
-          <div class="math-block">\[ a^{0˧1}=1˧1\qquad(a\neq0) \] \[ a^{1˧1}=a \] \[ a^{-n}=1˧(a^n)\qquad(a\neq0) \]</div>
+          <div class="math-block">\[ a^{0}=1˧1\qquad(a\neq0) \] \[ a^{1˧1}=a \] \[ a^{-n}=1˧(a^n)\qquad(a\neq0) \]</div>
           <p>Fractional exponents are permitted only when the real-valued result is defined. The exponent is interpreted as a reduced rational number, so equivalent unreduced exponent fractions do not create different interpretations.</p>
           <div class="math-block">\[ a^{(1˧2)}=\sqrt{a} \]</div>
-          <p>The expression <code>(0˧1)^(0˧1)</code> is undefined. Zero raised to a negative exponent is also undefined. Expressions that are not defined as real numbers are excluded from the real-valued interpretation of DFNS; complex numbers are outside the scope of this specification.</p>
+          <p>The expression <code>(0)^(0)</code> is undefined. Zero raised to a negative exponent is also undefined. Expressions that are not defined as real numbers are excluded from the real-valued interpretation of DFNS; complex numbers are outside the scope of this specification.</p>
         </section>
 
         <section id="irrationals">
@@ -296,7 +296,7 @@
           <p>The following table provides representative examples. The table may include valid expressions that evaluate to a value without being that value's canonical reduced fraction; the canonical form of a rational value is always its reduced fraction with a positive denominator.</p>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)˧1</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0˧1</code></td></tr></tbody>
+            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2·1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)˧1</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0</code></td></tr></tbody>
           </table>
         </section>
 
