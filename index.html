@@ -167,8 +167,8 @@
         <section id="integers">
           <h2><span class="section-number">03</span> Integer Representation</h2>
           <h3>3.1. Fundamental Principles</h3>
-          <p>Integers that cannot be represented by a single fundamental numeral are expressed through combinations of fundamental numerals and arithmetic operators.</p>
-          <p>Every integer from 0 through B is represented directly by its corresponding fundamental numeral. Integers greater than B are constructed according to the following rules:</p>
+          <p>Every numerical value in DFNS, including integers, is represented in fractional form using the separator <code>˧</code>. An integer is written with a denominator of 1. The integer construction rules below determine the expression used for an integer in the numerator or denominator.</p>
+          <p>Every integer from 0 through B is constructed from its corresponding fundamental numeral. Integers greater than B are constructed according to the following rules:</p>
           <ol>
             <li>If the integer is composite, express it as the product of its prime factors.</li>
             <li>Write prime factors in descending order, from greatest to least.</li>
@@ -176,11 +176,11 @@
             <li>Apply these rules recursively to every factor or addend greater than B.</li>
             <li>Do not include multiplication by 1 or addition of 0.</li>
           </ol>
-          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard representation for every non-negative integer.</p>
+          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard integer construction for every non-negative integer. To express the resulting integer as a DFNS value, the construction is placed before <code>˧1</code>.</p>
           <h3>3.2. Examples</h3>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>12</td><td><code>3×2×2</code></td></tr><tr><td>13</td><td><code>B+2</code></td></tr><tr><td>14</td><td><code>7×2</code></td></tr><tr><td>15</td><td><code>5×3</code></td></tr><tr><td>20</td><td><code>5×2×2</code></td></tr><tr><td>22</td><td><code>B×2</code></td></tr><tr><td>25</td><td><code>5×5</code></td></tr><tr><td>36</td><td><code>3×3×2×2</code></td></tr><tr><td>100</td><td><code>5×5×2×2</code></td></tr><tr><td>121</td><td><code>B×B</code></td></tr></tbody>
+            <tbody><tr><td>12</td><td><code>(3×2×2)˧1</code></td></tr><tr><td>13</td><td><code>(B+2)˧1</code></td></tr><tr><td>14</td><td><code>(7×2)˧1</code></td></tr><tr><td>15</td><td><code>(5×3)˧1</code></td></tr><tr><td>20</td><td><code>(5×2×2)˧1</code></td></tr><tr><td>22</td><td><code>(B×2)˧1</code></td></tr><tr><td>25</td><td><code>(5×5)˧1</code></td></tr><tr><td>36</td><td><code>(3×3×2×2)˧1</code></td></tr><tr><td>100</td><td><code>(5×5×2×2)˧1</code></td></tr><tr><td>121</td><td><code>(B×B)˧1</code></td></tr></tbody>
           </table>
           <p>Rather than representing values as simple sequences of numerals, this method expresses them as algebraic constructions involving multiplication and addition.</p>
         </section>
@@ -188,11 +188,11 @@
         <section id="fractions">
           <h2><span class="section-number">04</span> Fractional Representation</h2>
           <h3>4.1. Fundamental Form</h3>
-          <p>Fractions are represented by separating the numerator and denominator with the symbol <code>˧</code>.</p>
-          <div class="math-block">\[ \frac{a}{b}\quad\longrightarrow\quad a˧b \]</div>
+          <p>Every numerical value, including zero and all integers, is represented by separating the numerator and denominator with the symbol <code>˧</code>. The denominator of an integer is always 1.</p>
+          <div class="math-block">\[ \frac{a}{b}\quad\longrightarrow\quad a˧b \qquad n\in\mathbb{Z}:\quad n\longrightarrow n˧1 \]</div>
           <table>
             <thead><tr><th>Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>2/5</td><td><code>2˧5</code></td></tr><tr><td>3/4</td><td><code>3˧4</code></td></tr><tr><td>3/25</td><td><code>3˧(B×2+3)</code></td></tr></tbody>
+            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>2/5</td><td><code>2˧5</code></td></tr><tr><td>3/4</td><td><code>3˧4</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr></tbody>
           </table>
           <p>Both the numerator and denominator may consist of fundamental numerals or expressions constructed according to the integer representation rules.</p>
           <h3>4.2. Fraction Reduction</h3>
@@ -200,8 +200,8 @@
           <div class="math-block">\[ 2˧4\quad\longrightarrow\quad1˧2 \]</div>
           <p>Denominators must be positive and non-zero. Expressions with a denominator of zero are invalid.</p>
           <h3>4.3. Integers and Zero</h3>
-          <p>Integers are represented directly, without requiring fractional notation.</p>
-          <ul><li><code>0</code>: zero</li><li><code>1</code>: one</li><li><code>B+2</code>: thirteen</li></ul>
+          <p>Integers are never written without a denominator. Their denominator is always 1.</p>
+          <ul><li><code>0˧1</code>: zero</li><li><code>1˧1</code>: one</li><li><code>(B+2)˧1</code>: thirteen</li></ul>
         </section>
 
         <section id="fraction-products">
@@ -221,7 +221,7 @@
         <section id="signs">
           <h2><span class="section-number">06</span> Signs</h2>
           <p>Negative numbers are represented by placing a minus sign (<code>-</code>) before the numerical expression. The sign applies to the entire expression that follows it. Positive numbers do not require an explicit plus sign, and zero has no positive or negative sign.</p>
-          <ul><li><code>-1</code></li><li><code>-1˧2</code></li><li><code>-3˧(B×2+3)</code></li></ul>
+          <ul><li><code>-1˧1</code></li><li><code>-1˧2</code></li><li><code>-3˧(5×5)</code></li></ul>
           <p>The same minus symbol is used for subtraction and for the unary negative sign; its function is determined by its position in the expression.</p>
         </section>
 
@@ -242,11 +242,11 @@
         <section id="powers">
           <h2><span class="section-number">08</span> Exponentiation</h2>
           <p>Exponentiation is represented by the symbol <code>^</code>. The expression (a^b) denotes a raised to the power of b.</p>
-          <ul><li><code>2^3</code>: two cubed.</li><li><code>B^2</code>: eleven squared.</li><li><code>(B+2)^2</code>: thirteen squared.</li><li><code>2^(-3)</code>: two raised to the power of negative three.</li></ul>
+          <ul><li><code>(2˧1)^(3˧1)</code>: two cubed.</li><li><code>(B˧1)^(2˧1)</code>: eleven squared.</li><li><code>((B+2)˧1)^(2˧1)</code>: thirteen squared.</li><li><code>(2˧1)^(-3˧1)</code>: two raised to the power of negative three.</li></ul>
           <h3>8.1. Fundamental Laws</h3>
-          <div class="math-block">\[ a^0=1\qquad(a\neq0) \] \[ a^1=a \] \[ a^{-n}=\frac{1}{a^n}\qquad(a\neq0) \]</div>
+          <div class="math-block">\[ a^{0˧1}=1˧1\qquad(a\neq0) \] \[ a^{1˧1}=a \] \[ a^{-n}= (1˧1)˧a^n\qquad(a\neq0) \]</div>
           <p>Fractional exponents are also permitted when the resulting value is real.</p>
-          <div class="math-block">\[ a^{1/2}=\sqrt{a} \]</div>
+          <div class="math-block">\[ a^{(1˧2)}=\sqrt{a} \]</div>
           <p>The expression <code>0^0</code> is undefined. Zero raised to a negative exponent is also undefined. Expressions that are not defined as real numbers are excluded from the real-valued interpretation of DFNS; complex numbers are outside the scope of this specification.</p>
         </section>
 
@@ -255,10 +255,10 @@
           <p>Irrational numbers are represented using radicals and other established mathematical symbols.</p>
           <h3>9.1. Square Roots</h3>
           <p>Square roots are represented using the symbol <code>√</code>.</p>
-          <ul><li><code>√2</code></li><li><code>√3</code></li><li><code>√(B+2)</code> (√13)</li></ul>
+          <ul><li><code>√(2˧1)</code></li><li><code>√(3˧1)</code></li><li><code>√((B+2)˧1)</code> (√13)</li></ul>
           <h3>9.2. Other Radicals</h3>
           <p>For roots of higher degrees, the corresponding index is explicitly indicated.</p>
-          <ul><li><code>∛2</code>: cube root of two.</li><li><code>∜3</code>: fourth root of three.</li></ul>
+          <ul><li><code>∛(2˧1)</code>: cube root of two.</li><li><code>∜(3˧1)</code>: fourth root of three.</li></ul>
           <h3>9.3. Mathematical Constants</h3>
           <p>Established mathematical constants, including the circular constant and the base of the natural logarithm, may also be used.</p>
           <ul><li><code>π</code></li><li><code>e</code></li></ul>
@@ -268,9 +268,9 @@
         <section id="parentheses">
           <h2><span class="section-number">10</span> Parentheses and Expressions</h2>
           <p>Parentheses are used to specify the scope of operations. They may be nested to form more complex expressions.</p>
-          <div class="example"><span class="example-label">Example 1</span><code>((B+2)×2)+3</code></div>
+          <div class="example"><span class="example-label">Example 1</span><code>(((B+2)×2)+3)˧1</code></div>
           <p>Parentheses may also be used within numerators and denominators.</p>
-          <div class="example"><span class="example-label">Example 2</span><code>1˧(B×2+3)</code><div class="math-block">\[ \frac{1}{11\times2+3}=\frac1{25} \]</div></div>
+          <div class="example"><span class="example-label">Example 2</span><code>1˧(5×5)</code><div class="math-block">\[ \frac{1}{5\times5}=\frac1{25} \]</div></div>
         </section>
 
         <section id="examples">
@@ -278,13 +278,13 @@
           <p>The following table provides representative examples of numerical expressions in DFNS.</p>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(B×2+3)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(B×2+3)</code></td></tr><tr><td>√2</td><td><code>√2</code></td></tr><tr><td>√13</td><td><code>√(B+2)</code></td></tr><tr><td>121</td><td><code>B×B</code></td></tr></tbody>
+            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)</code></td></tr><tr><td>121</td><td><code>(B×B)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0˧1</code></td></tr></tbody>
           </table>
         </section>
 
         <section id="notes">
           <h2><span class="section-number">12</span> Notes on the Specification</h2>
-          <p>Composite integers are represented through their unique prime factorization, with factors written in descending order. Prime integers greater than B are represented by adding B to the difference between the prime and B. These rules are applied recursively.</p>
+          <p>All numerical values, including integers, must be written in fractional form. Integer values always have a denominator of 1; for example, one is written as <code>1˧1</code> and zero as <code>0˧1</code>. Composite integer constructions use prime factorization, with factors written in descending order. Prime integers greater than B are represented by adding B to the difference between the prime and B. These construction rules determine the integer expression used in the numerator or denominator.</p>
           <p>The use of radicals and mathematical constants does not guarantee that every real number can be represented by a finite expression. DFNS is therefore understood as a system that extends its fundamental numerical notation through mathematical expressions, without claiming that every real number has a finite DFNS expression.</p>
         </section>
 
@@ -306,8 +306,8 @@
               <tr><td>Exponentiation Symbol</td><td><code>^</code></td></tr>
               <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td></tr>
               <tr><td>Negative Numbers</td><td>Prefix minus sign (<code>-</code>)</td></tr>
-              <tr><td>Fractional Form</td><td>Numerator and denominator separated by <code>˧</code></td></tr>
-              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; primes greater than B use B plus the difference.</td></tr>
+              <tr><td>Fractional Form</td><td>Every numerical value is written with a numerator and denominator separated by <code>˧</code>; integers use denominator 1.</td></tr>
+              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; primes greater than B use B plus the difference. Integer values are written over 1.</td></tr>
             </tbody>
           </table>
           <div class="note">
