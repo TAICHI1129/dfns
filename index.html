@@ -39,6 +39,7 @@
     h1, h2, h3 { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; }
     .hero h1 { margin: 24px 0 12px; font-size: clamp(34px,6vw,58px); line-height: 1.25; letter-spacing: -.035em; }
     .subtitle { color: #d5dce4; font-size: clamp(15px,2vw,19px); letter-spacing: .035em; }
+    .multilingual-names { display: grid; gap: 3px; margin: 20px auto 0; color: #c5ced8; font-size: 13px; line-height: 1.55; }
     .hero-rule { width: 54px; height: 2px; margin: 30px auto; background: var(--gold); }
     .hero-description { max-width: 650px; margin: auto; color: #c5ced8; font-size: 15px; }
     .container { width: min(1100px,calc(100% - 40px)); margin: 48px auto 90px; }
@@ -113,6 +114,15 @@
       <div class="eyebrow">Mathematical Notation System</div>
       <h1>DFNS</h1>
       <div class="subtitle">Duodecimal Fractional Numeral System</div>
+      <div class="multilingual-names" aria-label="Names in other languages">
+        <div>Système de numération fractionnaire duodécimal</div>
+        <div>Duodezimales Bruchzahlensystem</div>
+        <div>Sistema di numerazione frazionario duodecimale</div>
+        <div>十二进制分数记数法</div>
+        <div>Sistema de numeración fraccionaria duodecimal</div>
+        <div>Двенадцатеричная дробная система счисления</div>
+        <div>十二進数分数式記数法</div>
+      </div>
       <div class="hero-rule"></div>
       <p class="hero-description">A numeral system founded upon twelve fundamental numerals, fractional representation, and algebraic construction.</p>
     </div>
@@ -176,11 +186,11 @@
             <li>Apply these rules recursively to every factor or addend greater than B.</li>
             <li>Do not include multiplication by 1 or addition of 0.</li>
           </ol>
-          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard integer construction for every non-negative integer. To express the resulting integer as a DFNS value, the construction is placed before <code>˧1</code>.</p>
+          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard integer construction for every non-negative integer. To express the resulting integer as a DFNS value, the construction is placed before <code>˧1</code>. When the same prime factor occurs repeatedly, those factors are grouped using exponentiation. Distinct factor groups are separated by <code>·</code> within parentheses.</p>
           <h3>3.2. Examples</h3>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>12</td><td><code>(3×2×2)˧1</code></td></tr><tr><td>13</td><td><code>(B+2)˧1</code></td></tr><tr><td>14</td><td><code>(7×2)˧1</code></td></tr><tr><td>15</td><td><code>(5×3)˧1</code></td></tr><tr><td>20</td><td><code>(5×2×2)˧1</code></td></tr><tr><td>22</td><td><code>(B×2)˧1</code></td></tr><tr><td>25</td><td><code>(5×5)˧1</code></td></tr><tr><td>36</td><td><code>(3×3×2×2)˧1</code></td></tr><tr><td>100</td><td><code>(5×5×2×2)˧1</code></td></tr><tr><td>121</td><td><code>(B×B)˧1</code></td></tr></tbody>
+            <tbody><tr><td>12</td><td><code>(3×2×2)˧1</code></td></tr><tr><td>13</td><td><code>(B+2)˧1</code></td></tr><tr><td>14</td><td><code>(7×2)˧1</code></td></tr><tr><td>15</td><td><code>(5×3)˧1</code></td></tr><tr><td>20</td><td><code>(5×2×2)˧1</code></td></tr><tr><td>22</td><td><code>(B×2)˧1</code></td></tr><tr><td>25</td><td><code>(5×5)˧1</code></td></tr><tr><td>36</td><td><code>(3^2 · 2^2)˧1</code></td></tr><tr><td>100</td><td><code>(5^2 · 2^2)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr></tbody>
           </table>
           <p>Rather than representing values as simple sequences of numerals, this method expresses them as algebraic constructions involving multiplication and addition.</p>
         </section>
@@ -208,14 +218,14 @@
           <h2><span class="section-number">05</span> Products of Fractions</h2>
           <h3>5.1. The Delimiter <code>·</code></h3>
           <p>When multiple fractions are written within parentheses, they are separated by the symbol <code>·</code>.</p>
-          <p>This symbol is not itself a multiplication operator. It serves as a delimiter between the elements enclosed within the parentheses. All such elements are multiplied together.</p>
+          <p>This symbol is not itself a multiplication operator. It serves as a delimiter between multiplicative elements enclosed within parentheses. All such elements are multiplied together. It is used both to separate fractional factors, as in <code>(1˧2 · 1˧3)</code>, and to separate grouped integer factors, as in <code>(5^4 · 2^4)˧1</code>.</p>
           <div class="example"><span class="example-label">Example</span><code>(1˧2 · 1˧3)</code><div class="math-block">\[ \frac12\times\frac13=\frac16 \]</div></div>
           <h3>5.2. Adjacent Parentheses</h3>
           <p>Two or more parenthesized expressions written consecutively also indicate multiplication.</p>
           <div class="example"><span class="example-label">Example</span><code>(1˧2)(1˧3)</code><p>This has the same meaning as the product of one-half and one-third.</p></div>
           <h3>5.3. Distinction from Multiplication</h3>
           <p>Ordinary multiplication is expressed using <code>×</code>. The two symbols have distinct functions:</p>
-          <ul><li><code>×</code>: multiplication operator.</li><li><code>·</code>: delimiter between fractional elements within parentheses.</li></ul>
+          <ul><li><code>×</code>: multiplication operator.</li><li><code>·</code>: delimiter between multiplicative elements within parentheses, including fractional factors and grouped integer factors.</li></ul>
         </section>
 
         <section id="signs">
@@ -278,7 +288,7 @@
           <p>The following table provides representative examples of numerical expressions in DFNS.</p>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)</code></td></tr><tr><td>121</td><td><code>(B×B)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0˧1</code></td></tr></tbody>
+            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0˧1</code></td></tr></tbody>
           </table>
         </section>
 
@@ -293,11 +303,18 @@
           <table class="specification">
             <tbody>
               <tr><td>English Name</td><td>Duodecimal Fractional Numeral System</td></tr>
+              <tr><td>French Name</td><td>Système de numération fractionnaire duodécimal</td></tr>
+              <tr><td>German Name</td><td>Duodezimales Bruchzahlensystem</td></tr>
+              <tr><td>Italian Name</td><td>Sistema di numerazione frazionario duodecimale</td></tr>
+              <tr><td>Chinese Name</td><td>十二进制分数记数法</td></tr>
+              <tr><td>Spanish Name</td><td>Sistema de numeración fraccionaria duodecimal</td></tr>
+              <tr><td>Russian Name</td><td>Двенадцатеричная дробная система счисления</td></tr>
+              <tr><td>Japanese Name</td><td>十二進数分数式記数法</td></tr>
               <tr><td>Abbreviation</td><td>DFNS</td></tr>
               <tr><td>Fundamental Numerals</td><td>0–9, A, B</td></tr>
               <tr><td>Number of Fundamental Numerals</td><td>12</td></tr>
               <tr><td>Fraction Separator</td><td><code>˧</code></td></tr>
-              <tr><td>Fractional Element Delimiter</td><td><code>·</code></td></tr>
+              <tr><td>Multiplicative Element Delimiter</td><td><code>·</code></td></tr>
               <tr><td>Addition Symbol</td><td><code>+</code></td></tr>
               <tr><td>Subtraction Symbol</td><td><code>-</code></td></tr>
               <tr><td>Multiplication Symbol</td><td><code>×</code></td></tr>
@@ -306,14 +323,7 @@
               <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td></tr>
               <tr><td>Negative Numbers</td><td>Prefix minus sign (<code>-</code>)</td></tr>
               <tr><td>Fractional Form</td><td>Every numerical value is written with a numerator and denominator separated by <code>˧</code>; integers use denominator 1.</td></tr>
-              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; primes greater than B use B plus the difference. Integer values are written over 1.</td></tr>
-              <tr><td>French Name</td><td>Système de numération fractionnaire duodécimal</td></tr>
-              <tr><td>German Name</td><td>Duodezimales Bruchzahlensystem</td></tr>
-              <tr><td>Italian Name</td><td>Sistema di numerazione frazionario duodecimale</td></tr>
-              <tr><td>Chinese Name</td><td>十二进制分数记数法</td></tr>
-              <tr><td>Spanish Name</td><td>Sistema de numeración fraccionaria duodecimal</td></tr>
-              <tr><td>Russian Name</td><td>Двенадцатеричная дробная система счисления</td></tr>
-              <tr><td>Japanese Name</td><td>十二進数分数式記数法</td></tr>
+              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; repeated factors are grouped with exponents and distinct factor groups are separated by <code>·</code>. Primes greater than B use B plus the difference. Integer values are written over 1.</td></tr>
             </tbody>
           </table>
           <div class="note">
