@@ -168,25 +168,19 @@
           <h2><span class="section-number">03</span> Integer Representation</h2>
           <h3>3.1. Fundamental Principles</h3>
           <p>Integers that cannot be represented by a single fundamental numeral are expressed through combinations of fundamental numerals and arithmetic operators.</p>
-          <p>The following priorities govern integer construction:</p>
+          <p>Every integer from 0 through B is represented directly by its corresponding fundamental numeral. Integers greater than B are constructed according to the following rules:</p>
           <ol>
-            <li>Multiplicative constructions take precedence.</li>
-            <li>When selecting factors, the largest available value is preferred.</li>
-            <li>Addition is employed when multiplication alone is insufficient.</li>
-            <li>When selecting addends, the largest available value is preferred.</li>
-            <li>The same principles are applied recursively to decomposed values.</li>
+            <li>If the integer is composite, express it as the product of its prime factors.</li>
+            <li>Write prime factors in descending order, from greatest to least.</li>
+            <li>If the integer is prime and greater than B, express it as B plus the difference between the integer and B.</li>
+            <li>Apply these rules recursively to every factor or addend greater than B.</li>
+            <li>Do not include multiplication by 1 or addition of 0.</li>
           </ol>
-          <h3>3.2. Integer Construction Rule</h3>
-          <p>Integer construction employs division by the greatest fundamental numeral, B (11), as its basis.</p>
-          <p>Any positive integer (n) is decomposed according to:</p>
-          <div class="math-block">\[ n = 11q + r \qquad (0 \leq r < 11) \]</div>
-          <ul><li>(q): quotient</li><li>(r): remainder</li></ul>
-          <p>If the quotient is 1, multiplication by 1 is omitted. If the remainder is 0, the additive component is omitted.</p>
-          <p>When the quotient exceeds 1, B is multiplied by the quotient. The quotient itself is represented recursively according to the same construction rule.</p>
-          <h3>3.3. Examples</h3>
+          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard representation for every non-negative integer.</p>
+          <h3>3.2. Examples</h3>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>12</td><td><code>B+1</code></td></tr><tr><td>13</td><td><code>B+2</code></td></tr><tr><td>20</td><td><code>B+9</code></td></tr><tr><td>22</td><td><code>B×2</code></td></tr><tr><td>25</td><td><code>B×2+3</code></td></tr><tr><td>36</td><td><code>B×3+3</code></td></tr><tr><td>100</td><td><code>B×9+1</code></td></tr><tr><td>121</td><td><code>B×B</code></td></tr></tbody>
+            <tbody><tr><td>12</td><td><code>3×2×2</code></td></tr><tr><td>13</td><td><code>B+2</code></td></tr><tr><td>14</td><td><code>7×2</code></td></tr><tr><td>15</td><td><code>5×3</code></td></tr><tr><td>20</td><td><code>5×2×2</code></td></tr><tr><td>22</td><td><code>B×2</code></td></tr><tr><td>25</td><td><code>5×5</code></td></tr><tr><td>36</td><td><code>3×3×2×2</code></td></tr><tr><td>100</td><td><code>5×5×2×2</code></td></tr><tr><td>121</td><td><code>B×B</code></td></tr></tbody>
           </table>
           <p>Rather than representing values as simple sequences of numerals, this method expresses them as algebraic constructions involving multiplication and addition.</p>
         </section>
@@ -226,9 +220,9 @@
 
         <section id="signs">
           <h2><span class="section-number">06</span> Signs</h2>
-          <p>Negative numbers are represented by placing a minus sign (<code>-</code>) before the numerical expression.</p>
+          <p>Negative numbers are represented by placing a minus sign (<code>-</code>) before the numerical expression. The sign applies to the entire expression that follows it. Positive numbers do not require an explicit plus sign, and zero has no positive or negative sign.</p>
           <ul><li><code>-1</code></li><li><code>-1˧2</code></li><li><code>-3˧(B×2+3)</code></li></ul>
-          <p>The negative sign applies to the entire numerical value that follows it.</p>
+          <p>The same minus symbol is used for subtraction and for the unary negative sign; its function is determined by its position in the expression.</p>
         </section>
 
         <section id="operators">
@@ -236,13 +230,13 @@
           <p>DFNS employs the following mathematical symbols.</p>
           <table>
             <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
-            <tbody><tr><td><code>+</code></td><td>Addition</td></tr><tr><td><code>-</code></td><td>Subtraction</td></tr><tr><td><code>×</code></td><td>Multiplication</td></tr><tr><td><code>^</code></td><td>Exponentiation</td></tr><tr><td><code>()</code></td><td>Parentheses</td></tr><tr><td><code>˧</code></td><td>Numerator-denominator separator</td></tr><tr><td><code>·</code></td><td>Delimiter between fractional elements</td></tr></tbody>
+            <tbody><tr><td><code>+</code></td><td>Addition</td></tr><tr><td><code>-</code></td><td>Subtraction and unary negative sign</td></tr><tr><td><code>×</code></td><td>Multiplication</td></tr><tr><td><code>^</code></td><td>Exponentiation</td></tr><tr><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td><td>Radicals</td></tr><tr><td><code>()</code></td><td>Parentheses</td></tr><tr><td><code>˧</code></td><td>Numerator-denominator separator</td></tr><tr><td><code>·</code></td><td>Delimiter between fractional elements</td></tr></tbody>
           </table>
           <p>The division symbol <code>÷</code> is not used in DFNS. Division is represented through fractional notation.</p>
           <h3>7.1. Order of Operations</h3>
           <p>Operations are evaluated in the following order:</p>
-          <ol><li>Parentheses</li><li>Radicals</li><li>Exponentiation</li><li>Multiplication</li><li>Addition and subtraction</li></ol>
-          <p>Operations of equal precedence are evaluated from left to right, with the exception of exponentiation, which is right-associative.</p>
+          <ol><li>Parentheses</li><li>Radicals</li><li>Exponentiation</li><li>Unary negative sign</li><li>Multiplication</li><li>Addition and subtraction</li></ol>
+          <p>Operations of equal precedence are evaluated from left to right, with the exception of exponentiation, which is right-associative. Thus, <code>-2^2</code> means <code>-(2^2)</code>, whereas <code>(-2)^2</code> means the square of negative two.</p>
         </section>
 
         <section id="powers">
@@ -251,9 +245,9 @@
           <ul><li><code>2^3</code>: two cubed.</li><li><code>B^2</code>: eleven squared.</li><li><code>(B+2)^2</code>: thirteen squared.</li><li><code>2^(-3)</code>: two raised to the power of negative three.</li></ul>
           <h3>8.1. Fundamental Laws</h3>
           <div class="math-block">\[ a^0=1\qquad(a\neq0) \] \[ a^1=a \] \[ a^{-n}=\frac{1}{a^n}\qquad(a\neq0) \]</div>
-          <p>Fractional exponents are also permitted.</p>
+          <p>Fractional exponents are also permitted when the resulting value is real.</p>
           <div class="math-block">\[ a^{1/2}=\sqrt{a} \]</div>
-          <p>Expressions that are not defined as real numbers are excluded from the real-valued interpretation of DFNS.</p>
+          <p>The expression <code>0^0</code> is undefined. Zero raised to a negative exponent is also undefined. Expressions that are not defined as real numbers are excluded from the real-valued interpretation of DFNS; complex numbers are outside the scope of this specification.</p>
         </section>
 
         <section id="irrationals">
@@ -290,9 +284,8 @@
 
         <section id="notes">
           <h2><span class="section-number">12</span> Notes on the Specification</h2>
-          <p>The current integer construction rule employs quotient and remainder decomposition based on B = 11.</p>
-          <p>Consequently, although DFNS differs from conventional positional numeral systems in its method of representation, its integer construction principle retains a systematic relationship to the number eleven. This characteristic should be acknowledged as a property of the present specification.</p>
-          <p>Furthermore, the use of radicals and mathematical constants does not guarantee that every real number can be represented by a finite expression. DFNS is therefore understood as a system that extends its fundamental numerical notation through mathematical expressions.</p>
+          <p>Composite integers are represented through their unique prime factorization, with factors written in descending order. Prime integers greater than B are represented by adding B to the difference between the prime and B. These rules are applied recursively.</p>
+          <p>The use of radicals and mathematical constants does not guarantee that every real number can be represented by a finite expression. DFNS is therefore understood as a system that extends its fundamental numerical notation through mathematical expressions, without claiming that every real number has a finite DFNS expression.</p>
         </section>
 
         <section id="summary">
@@ -314,7 +307,7 @@
               <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td></tr>
               <tr><td>Negative Numbers</td><td>Prefix minus sign (<code>-</code>)</td></tr>
               <tr><td>Fractional Form</td><td>Numerator and denominator separated by <code>˧</code></td></tr>
-              <tr><td>Integer Construction</td><td>Multiplication takes precedence, followed by addition when necessary.</td></tr>
+              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; primes greater than B use B plus the difference.</td></tr>
             </tbody>
           </table>
           <div class="note">
