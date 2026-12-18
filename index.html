@@ -204,9 +204,9 @@
             <thead><tr><th>Value</th><th>DFNS Representation</th></tr></thead>
             <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>2/5</td><td><code>2˧5</code></td></tr><tr><td>3/4</td><td><code>3˧4</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr></tbody>
           </table>
-          <p>Both the numerator and denominator may consist of fundamental numerals or expressions constructed according to the integer representation rules.</p>
+          <p>For rational values, the numerator and denominator are integers constructed according to the integer representation rules. For irrational values, the numerator may instead be a permitted radical or mathematical constant, and the denominator is always <code>1</code>.</p>
           <h3>4.2. Syntax and Scope</h3>
-          <p>The symbol <code>˧</code> occurs exactly once in a fraction expression and separates its numerator from its denominator. Each side must evaluate to an integer; the denominator must be positive. A side consisting of a single numeral or a single already-delimited expression may be written directly. If a side contains an operation, enclose the entire side in parentheses. Thus, <code>(B+2)˧1</code> and <code>3˧(5×5)</code> are valid, while <code>B+2˧1</code> and <code>3˧5×5</code> are invalid because their scope is not explicitly marked. A leading minus sign applies to the complete fraction, so <code>-1˧2</code> means <code>-(1˧2)</code>.
+          <p>At the outermost level, <code>˧</code> separates the numerator from the denominator. Parenthesized subexpressions may contain their own fraction separators; for example, <code>√(2˧1)˧1</code> has an inner fraction in the radicand and an outer denominator of 1. For a rational fraction, the numerator and denominator must each evaluate to integers and the denominator must be positive. For an irrational value, the numerator may be a real-valued radical or named mathematical constant, but its denominator must be <code>1</code>. A side containing an operation must be enclosed in parentheses. Thus, <code>(B+2)˧1</code> and <code>3˧(5×5)</code> are valid, while <code>B+2˧1</code> and <code>3˧5×5</code> are invalid because their scope is not explicitly marked. A leading minus sign applies to the complete fraction, so <code>-1˧2</code> means <code>-(1˧2)</code>.
           </p>
           <p>The reduced fraction is the canonical representation of a rational value. Other valid arithmetic expressions, including product lists, may evaluate to the same value but are expression forms rather than additional canonical fraction forms.</p>
           <h3>4.3. Fraction Reduction</h3>
@@ -293,7 +293,7 @@
 
         <section id="examples">
           <h2><span class="section-number">11</span> Examples</h2>
-          <p>The following table provides representative examples of numerical expressions in DFNS.</p>
+          <p>The following table provides representative examples. The table may include valid expressions that evaluate to a value without being that value's canonical reduced fraction; the canonical form of a rational value is always its reduced fraction with a positive denominator.</p>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
             <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)˧1</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0˧1</code></td></tr></tbody>
