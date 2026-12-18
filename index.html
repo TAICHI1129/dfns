@@ -186,11 +186,11 @@
             <li>Apply these rules recursively to every factor or addend greater than B.</li>
             <li>Do not include multiplication by 1 or addition of 0.</li>
           </ol>
-          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard integer construction for every non-negative integer. To express the resulting integer as a DFNS value, the construction is placed before <code>˧1</code>. When the same prime factor occurs repeatedly, those factors are grouped using exponentiation. Distinct factor groups are separated by <code>·</code> within parentheses.</p>
+          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard integer construction for every non-negative integer. To express the resulting integer as a DFNS value, the construction is placed before <code>˧1</code>. In a product of prime factors, repeated occurrences of the same factor are compressed into a power using <code>^</code>. Different factor groups are then listed inside parentheses and separated by <code>·</code>. The symbol <code>·</code> means that the listed groups are to be multiplied together; it is a compact product-list separator, not a separate arithmetic operation.</p>
           <h3>3.2. Examples</h3>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>12</td><td><code>(3×2×2)˧1</code></td></tr><tr><td>13</td><td><code>(B+2)˧1</code></td></tr><tr><td>14</td><td><code>(7×2)˧1</code></td></tr><tr><td>15</td><td><code>(5×3)˧1</code></td></tr><tr><td>20</td><td><code>(5×2×2)˧1</code></td></tr><tr><td>22</td><td><code>(B×2)˧1</code></td></tr><tr><td>25</td><td><code>(5×5)˧1</code></td></tr><tr><td>36</td><td><code>(3^2 · 2^2)˧1</code></td></tr><tr><td>100</td><td><code>(5^2 · 2^2)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr></tbody>
+            <tbody><tr><td>12</td><td><code>(3 · 2^2)˧1</code></td></tr><tr><td>13</td><td><code>(B+2)˧1</code></td></tr><tr><td>14</td><td><code>(7 · 2)˧1</code></td></tr><tr><td>15</td><td><code>(5 · 3)˧1</code></td></tr><tr><td>20</td><td><code>(5 · 2^2)˧1</code></td></tr><tr><td>22</td><td><code>(B · 2)˧1</code></td></tr><tr><td>25</td><td><code>(5^2)˧1</code></td></tr><tr><td>36</td><td><code>(3^2 · 2^2)˧1</code></td></tr><tr><td>100</td><td><code>(5^2 · 2^2)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr></tbody>
           </table>
           <p>Rather than representing values as simple sequences of numerals, this method expresses them as algebraic constructions involving multiplication and addition.</p>
         </section>
@@ -216,16 +216,17 @@
 
         <section id="fraction-products">
           <h2><span class="section-number">05</span> Products of Fractions</h2>
-          <h3>5.1. The Delimiter <code>·</code></h3>
-          <p>When multiple fractions are written within parentheses, they are separated by the symbol <code>·</code>.</p>
-          <p>This symbol is not itself a multiplication operator. It serves as a delimiter between multiplicative elements enclosed within parentheses. All such elements are multiplied together. It is used both to separate fractional factors, as in <code>(1˧2 · 1˧3)</code>, and to separate grouped integer factors, as in <code>(5^4 · 2^4)˧1</code>.</p>
+          <h3>5.1. The Product Separator <code>·</code></h3>
+          <p>The symbol <code>·</code> separates two or more factors listed within a pair of parentheses. Every separated item is a factor, and the value of the whole parenthesized expression is the product of all those factors. Thus, <code>(a · b · c)</code> means <code>a×b×c</code>.</p>
+          <p>The symbol <code>·</code> is a notation for listing the factors of one product. It is not used as a general multiplication operator in ordinary expressions; use <code>×</code> for ordinary multiplication. The separator is useful when writing a prime factorization compactly, and it can also separate fractional factors.</p>
+          <div class="example"><span class="example-label">Examples</span><code>(5^4 · 2^4)˧1</code><p>This means <code>(5^4×2^4)˧1</code>, with the two powers multiplied to form the numerator.</p><code>(1˧2 · 1˧3)</code><p>This means <code>(1˧2)×(1˧3)</code>.</p></div>
           <div class="example"><span class="example-label">Example</span><code>(1˧2 · 1˧3)</code><div class="math-block">\[ \frac12\times\frac13=\frac16 \]</div></div>
           <h3>5.2. Adjacent Parentheses</h3>
           <p>Two or more parenthesized expressions written consecutively also indicate multiplication.</p>
           <div class="example"><span class="example-label">Example</span><code>(1˧2)(1˧3)</code><p>This has the same meaning as the product of one-half and one-third.</p></div>
           <h3>5.3. Distinction from Multiplication</h3>
-          <p>Ordinary multiplication is expressed using <code>×</code>. The two symbols have distinct functions:</p>
-          <ul><li><code>×</code>: multiplication operator.</li><li><code>·</code>: delimiter between multiplicative elements within parentheses, including fractional factors and grouped integer factors.</li></ul>
+          <p><code>×</code> performs multiplication wherever an ordinary arithmetic expression requires it. By contrast, <code>·</code> is reserved for separating factors in a parenthesized product list. Both notations express multiplication in value, but they have different syntactic roles.</p>
+          <ul><li><code>a×b</code>: an ordinary multiplication expression.</li><li><code>(a · b)</code>: a parenthesized list of factors, equal in value to <code>a×b</code>.</li></ul>
         </section>
 
         <section id="signs">
@@ -240,7 +241,7 @@
           <p>DFNS employs the following mathematical symbols.</p>
           <table>
             <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
-            <tbody><tr><td><code>+</code></td><td>Addition</td></tr><tr><td><code>-</code></td><td>Subtraction and unary negative sign</td></tr><tr><td><code>×</code></td><td>Multiplication</td></tr><tr><td><code>^</code></td><td>Exponentiation</td></tr><tr><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td><td>Radicals</td></tr><tr><td><code>()</code></td><td>Parentheses</td></tr><tr><td><code>˧</code></td><td>Numerator-denominator separator</td></tr><tr><td><code>·</code></td><td>Delimiter between fractional elements</td></tr></tbody>
+            <tbody><tr><td><code>+</code></td><td>Addition</td></tr><tr><td><code>-</code></td><td>Subtraction and unary negative sign</td></tr><tr><td><code>×</code></td><td>Ordinary multiplication</td></tr><tr><td><code>^</code></td><td>Exponentiation</td></tr><tr><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td><td>Radicals</td></tr><tr><td><code>()</code></td><td>Parentheses</td></tr><tr><td><code>˧</code></td><td>Numerator-denominator separator</td></tr><tr><td><code>·</code></td><td>Separator between factors in a parenthesized product list</td></tr></tbody>
           </table>
           <p>The division symbol <code>÷</code> is not used in DFNS. Division is represented through fractional notation.</p>
           <h3>7.1. Order of Operations</h3>
@@ -251,9 +252,12 @@
 
         <section id="powers">
           <h2><span class="section-number">08</span> Exponentiation</h2>
-          <p>Exponentiation is represented by the symbol <code>^</code>. The expression (a^b) denotes a raised to the power of b.</p>
+          <p>Exponentiation is represented by the symbol <code>^</code>. In <code>a^b</code>, the expression immediately before <code>^</code> is the base, and the expression immediately after it is the exponent; the value is the base multiplied by itself as many times as specified by a positive integer exponent. The exponent may also be zero, negative, or fractional where the result is defined within the real numbers.</p>
+          <p>The exponent applies to the immediately preceding base. If the base or exponent contains more than a single numeral or a more complex expression, enclose that expression in parentheses. For example, <code>(B+2)^2</code> raises the entire sum to the second power, while <code>B+2^2</code> means <code>B+(2^2)</code>.</p>
+          <p>Exponentiation is evaluated before multiplication and addition. Consecutive exponentiations are evaluated from right to left: <code>a^b^c</code> means <code>a^(b^c)</code>.</p>
           <ul><li><code>(2˧1)^(3˧1)</code>: two cubed.</li><li><code>(B˧1)^(2˧1)</code>: eleven squared.</li><li><code>((B+2)˧1)^(2˧1)</code>: thirteen squared.</li><li><code>(2˧1)^(-3˧1)</code>: two raised to the power of negative three.</li></ul>
           <h3>8.1. Fundamental Laws</h3>
+          <ul><li><code>a^1</code> equals <code>a</code>.</li><li><code>a^0</code> equals <code>1˧1</code> when <code>a</code> is non-zero.</li><li><code>a^(-n)</code> equals the reciprocal of <code>a^n</code> when <code>a</code> is non-zero.</li><li>For a positive integer exponent, <code>a^n</code> means the product of <code>n</code> copies of the base <code>a</code>.</li></ul>
           <div class="math-block">\[ a^{0˧1}=1˧1\qquad(a\neq0) \] \[ a^{1˧1}=a \] \[ a^{-n}=1˧(a^n)\qquad(a\neq0) \]</div>
           <p>Fractional exponents are also permitted when the resulting value is real.</p>
           <div class="math-block">\[ a^{(1˧2)}=\sqrt{a} \]</div>
@@ -314,7 +318,7 @@
               <tr><td>Fundamental Numerals</td><td>0–9, A, B</td></tr>
               <tr><td>Number of Fundamental Numerals</td><td>12</td></tr>
               <tr><td>Fraction Separator</td><td><code>˧</code></td></tr>
-              <tr><td>Multiplicative Element Delimiter</td><td><code>·</code></td></tr>
+              <tr><td>Product-List Separator</td><td><code>·</code></td></tr>
               <tr><td>Addition Symbol</td><td><code>+</code></td></tr>
               <tr><td>Subtraction Symbol</td><td><code>-</code></td></tr>
               <tr><td>Multiplication Symbol</td><td><code>×</code></td></tr>
@@ -323,7 +327,7 @@
               <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td></tr>
               <tr><td>Negative Numbers</td><td>Prefix minus sign (<code>-</code>)</td></tr>
               <tr><td>Fractional Form</td><td>Every numerical value is written with a numerator and denominator separated by <code>˧</code>; integers use denominator 1.</td></tr>
-              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; repeated factors are grouped with exponents and distinct factor groups are separated by <code>·</code>. Primes greater than B use B plus the difference. Integer values are written over 1.</td></tr>
+              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; repeated factors are grouped with <code>^</code>, and distinct factors are listed inside parentheses separated by <code>·</code>. Primes greater than B use B plus the difference. Integer values are written over 1.</td></tr>
             </tbody>
           </table>
           <div class="note">
