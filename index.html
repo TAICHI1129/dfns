@@ -182,11 +182,11 @@
           <ol>
             <li>If the integer is composite, express it as the product of its prime factors.</li>
             <li>Write prime factors in descending order, from greatest to least.</li>
-            <li>If the integer is prime and greater than B, express it as B plus the difference between the integer and B.</li>
+            <li>If the integer is prime and greater than B, express it as <code>B+(n-B)</code>, where <code>n</code> is the integer and <code>n-B</code> is itself written by these same integer-construction rules. Parentheses around a composite difference are mandatory.</li>
             <li>Apply these rules recursively to every factor or addend greater than B.</li>
             <li>Do not include multiplication by 1 or addition of 0.</li>
           </ol>
-          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. It determines one standard integer construction for every non-negative integer. To express the resulting integer as a DFNS value, the construction is placed before <code>˧1</code>. In a product of prime factors, repeated occurrences of the same factor are compressed into a power using <code>^</code>. Different factor groups are then listed inside parentheses and separated by <code>·</code>. The symbol <code>·</code> means that the listed groups are to be multiplied together; it is a compact product-list separator, not a separate arithmetic operation.</p>
+          <p>This procedure uses the unique prime factorization of composite integers and a fixed additive construction for primes greater than B. In a prime-factor product, every factor is a prime integer, factors are sorted by descending numerical value, and equal factors are combined into one power whose exponent is their positive integer multiplicity. A single factor is written without a product list; two or more distinct factors are written in one parenthesized product list. The additive construction for a prime greater than B always uses exactly one addition, with B as the first addend and the recursively constructed difference as the second. It determines one standard integer construction for every non-negative integer. To express the resulting integer as a DFNS value, the construction is placed before <code>˧1</code>. In a product of prime factors, repeated occurrences of the same factor are compressed into a power using <code>^</code>. Different factor groups are then listed inside parentheses and separated by <code>·</code>. The symbol <code>·</code> means that the listed groups are to be multiplied together; it is a compact product-list separator, not a separate arithmetic operation.</p>
           <h3>3.2. Examples</h3>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
@@ -205,11 +205,15 @@
             <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>2/5</td><td><code>2˧5</code></td></tr><tr><td>3/4</td><td><code>3˧4</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr></tbody>
           </table>
           <p>Both the numerator and denominator may consist of fundamental numerals or expressions constructed according to the integer representation rules.</p>
-          <h3>4.2. Fraction Reduction</h3>
-          <p>Fractions are, in principle, expressed in their lowest terms.</p>
+          <h3>4.2. Syntax and Scope</h3>
+          <p>The symbol <code>˧</code> occurs exactly once in a fraction expression and separates its numerator from its denominator. Each side must evaluate to an integer; the denominator must be positive. A side consisting of a single numeral or a single already-delimited expression may be written directly. If a side contains an operation, enclose the entire side in parentheses. Thus, <code>(B+2)˧1</code> and <code>3˧(5×5)</code> are valid, while <code>B+2˧1</code> and <code>3˧5×5</code> are invalid because their scope is not explicitly marked. A leading minus sign applies to the complete fraction, so <code>-1˧2</code> means <code>-(1˧2)</code>.
+          </p>
+          <p>The reduced fraction is the canonical representation of a rational value. Other valid arithmetic expressions, including product lists, may evaluate to the same value but are expression forms rather than additional canonical fraction forms.</p>
+          <h3>4.3. Fraction Reduction</h3>
+          <p>Every rational value has exactly one canonical fractional representation. The numerator and denominator are reduced to lowest terms, the denominator is positive, and zero is represented only as <code>0˧1</code>. No unreduced fraction is a canonical representation. Equivalent arithmetic expressions may be written as expressions, but they are not alternative canonical representations of the same value.</p>
           <div class="math-block">\[ 2˧4\quad\longrightarrow\quad1˧2 \]</div>
-          <p>Denominators must be positive and non-zero. Expressions with a denominator of zero are invalid.</p>
-          <h3>4.3. Integers and Zero</h3>
+          <p>The denominator must evaluate to a positive integer. A zero or negative denominator is invalid. If a fraction is supplied with a negative denominator, move the negative sign to the numerator before reduction. Reduction is mandatory, not optional.</p>
+          <h3>4.4. Integers and Zero</h3>
           <p>Integers are never written without a denominator. Their denominator is always 1.</p>
           <ul><li><code>0˧1</code>: zero</li><li><code>1˧1</code>: one</li><li><code>(B+2)˧1</code>: thirteen</li></ul>
         </section>
@@ -217,12 +221,12 @@
         <section id="fraction-products">
           <h2><span class="section-number">05</span> Products of Fractions</h2>
           <h3>5.1. The Product Separator <code>·</code></h3>
-          <p>The symbol <code>·</code> separates two or more factors listed within a pair of parentheses. Every separated item is a factor, and the value of the whole parenthesized expression is the product of all those factors. Thus, <code>(a · b · c)</code> means <code>a×b×c</code>.</p>
-          <p>The symbol <code>·</code> is a notation for listing the factors of one product. It is not used as a general multiplication operator in ordinary expressions; use <code>×</code> for ordinary multiplication. The separator is useful when writing a prime factorization compactly, and it can also separate fractional factors.</p>
+          <p>The symbol <code>·</code> is permitted only inside one pair of parentheses that encloses a product list. A product list contains at least two complete numerical expressions, separated by <code>·</code>. Each item is one factor, and the value of the list is the product of its factors. Thus, <code>(a · b · c)</code> means <code>a×b×c</code>. The parentheses are mandatory; <code>a · b</code> outside them is invalid.</p>
+          <p>The separator <code>·</code> is a compact notation for a product list, not a general arithmetic operator. Use <code>×</code> for multiplication in ordinary expressions. A product list may contain integer expressions or fractional expressions, but every item must be a complete expression. A product list is an expression form and need not be the canonical reduced fraction for its value.</p>
           <div class="example"><span class="example-label">Examples</span><code>(5^4 · 2^4)˧1</code><p>This means <code>(5^4×2^4)˧1</code>, with the two powers multiplied to form the numerator.</p><code>(1˧2 · 1˧3)</code><p>This means <code>(1˧2)×(1˧3)</code>.</p></div>
           <div class="example"><span class="example-label">Example</span><code>(1˧2 · 1˧3)</code><div class="math-block">\[ \frac12\times\frac13=\frac16 \]</div></div>
           <h3>5.2. Adjacent Parentheses</h3>
-          <p>Two or more parenthesized expressions written consecutively also indicate multiplication.</p>
+          <p>Two parenthesized numerical expressions written consecutively indicate multiplication, with no intervening operator. This rule applies only when the closing parenthesis of the first expression is immediately followed by the opening parenthesis of the second. Whitespace does not change this rule. For clarity, <code>×</code> may always be used instead.</p>
           <div class="example"><span class="example-label">Example</span><code>(1˧2)(1˧3)</code><p>This has the same meaning as the product of one-half and one-third.</p></div>
           <h3>5.3. Distinction from Multiplication</h3>
           <p><code>×</code> performs multiplication wherever an ordinary arithmetic expression requires it. By contrast, <code>·</code> is reserved for separating factors in a parenthesized product list. Both notations express multiplication in value, but they have different syntactic roles.</p>
@@ -245,38 +249,38 @@
           </table>
           <p>The division symbol <code>÷</code> is not used in DFNS. Division is represented through fractional notation.</p>
           <h3>7.1. Order of Operations</h3>
-          <p>Operations are evaluated in the following order:</p>
-          <ol><li>Parentheses</li><li>Radicals</li><li>Exponentiation</li><li>Unary negative sign</li><li>Multiplication</li><li>Addition and subtraction</li></ol>
-          <p>Operations of equal precedence are evaluated from left to right, with the exception of exponentiation, which is right-associative. Thus, <code>-2^2</code> means <code>-(2^2)</code>, whereas <code>(-2)^2</code> means the square of negative two.</p>
+          <p>Operations are evaluated in the following order, from highest to lowest precedence:</p>
+          <ol><li>Parenthesized expressions and product lists</li><li>Radicals</li><li>Exponentiation</li><li>Unary positive and negative signs</li><li>Fraction construction with <code>˧</code></li><li>Multiplication, including <code>×</code> and adjacent parenthesized expressions</li><li>Addition and subtraction</li></ol>
+          <p>Exponentiation is right-associative. All other binary operators of equal precedence are left-associative. A unary sign applies to the smallest complete expression immediately following it at the unary-sign level. Therefore, <code>-2^2</code> means <code>-(2^2)</code>, while <code>(-2)^2</code> means the square of negative two. The fraction separator <code>˧</code> constructs one complete fraction from the numerator expression on its left and denominator expression on its right; either side containing an operation must be enclosed in parentheses. A minus sign before a fraction applies to the entire fraction: <code>-1˧2</code> means <code>-(1˧2)</code>.</p>
         </section>
 
         <section id="powers">
           <h2><span class="section-number">08</span> Exponentiation</h2>
-          <p>Exponentiation is represented by the symbol <code>^</code>. In <code>a^b</code>, the expression immediately before <code>^</code> is the base, and the expression immediately after it is the exponent; the value is the base multiplied by itself as many times as specified by a positive integer exponent. The exponent may also be zero, negative, or fractional where the result is defined within the real numbers.</p>
+          <p>Exponentiation is represented by <code>^</code>. In <code>a^b</code>, <code>a</code> is the complete base expression and <code>b</code> is the complete exponent expression. A base or exponent containing an operation must be enclosed in parentheses. Exponentiation is right-associative, so <code>a^b^c</code> means <code>a^(b^c)</code>. Positive integer exponents denote repeated multiplication; zero, negative, and non-integer real exponents are allowed only when the result is defined as a real number. For a negative base and a rational exponent in lowest terms, the exponent's denominator must be odd for the result to be real. For a zero base, only positive exponents are permitted.</p>
           <p>The exponent applies to the immediately preceding base. If the base or exponent contains more than a single numeral or a more complex expression, enclose that expression in parentheses. For example, <code>(B+2)^2</code> raises the entire sum to the second power, while <code>B+2^2</code> means <code>B+(2^2)</code>.</p>
           <p>Exponentiation is evaluated before multiplication and addition. Consecutive exponentiations are evaluated from right to left: <code>a^b^c</code> means <code>a^(b^c)</code>.</p>
           <ul><li><code>(2˧1)^(3˧1)</code>: two cubed.</li><li><code>(B˧1)^(2˧1)</code>: eleven squared.</li><li><code>((B+2)˧1)^(2˧1)</code>: thirteen squared.</li><li><code>(2˧1)^(-3˧1)</code>: two raised to the power of negative three.</li></ul>
           <h3>8.1. Fundamental Laws</h3>
           <ul><li><code>a^1</code> equals <code>a</code>.</li><li><code>a^0</code> equals <code>1˧1</code> when <code>a</code> is non-zero.</li><li><code>a^(-n)</code> equals the reciprocal of <code>a^n</code> when <code>a</code> is non-zero.</li><li>For a positive integer exponent, <code>a^n</code> means the product of <code>n</code> copies of the base <code>a</code>.</li></ul>
           <div class="math-block">\[ a^{0˧1}=1˧1\qquad(a\neq0) \] \[ a^{1˧1}=a \] \[ a^{-n}=1˧(a^n)\qquad(a\neq0) \]</div>
-          <p>Fractional exponents are also permitted when the resulting value is real.</p>
+          <p>Fractional exponents are permitted only when the real-valued result is defined. The exponent is interpreted as a reduced rational number, so equivalent unreduced exponent fractions do not create different interpretations.</p>
           <div class="math-block">\[ a^{(1˧2)}=\sqrt{a} \]</div>
           <p>The expression <code>(0˧1)^(0˧1)</code> is undefined. Zero raised to a negative exponent is also undefined. Expressions that are not defined as real numbers are excluded from the real-valued interpretation of DFNS; complex numbers are outside the scope of this specification.</p>
         </section>
 
         <section id="irrationals">
           <h2><span class="section-number">09</span> Irrational Numbers</h2>
-          <p>Irrational numbers are represented using radicals and other established mathematical symbols.</p>
+          <p>Irrational values are written as fractional expressions with denominator <code>1</code>; the irrational expression itself occupies the numerator. Thus, the radical or constant is not an exception to the rule that every numerical value is written in fractional form.</p>
           <h3>9.1. Square Roots</h3>
           <p>Square roots are represented using the symbol <code>√</code>.</p>
-          <ul><li><code>√(2˧1)</code></li><li><code>√(3˧1)</code></li><li><code>√((B+2)˧1)</code> (√13)</li></ul>
+          <ul><li><code>√(2˧1)˧1</code></li><li><code>√(3˧1)˧1</code></li><li><code>√((B+2)˧1)˧1</code> (√13)</li></ul>
           <h3>9.2. Other Radicals</h3>
           <p>For roots of higher degrees, the corresponding index is explicitly indicated.</p>
-          <ul><li><code>∛(2˧1)</code>: cube root of two.</li><li><code>∜(3˧1)</code>: fourth root of three.</li></ul>
+          <ul><li><code>∛(2˧1)˧1</code>: cube root of two.</li><li><code>∜(3˧1)˧1</code>: fourth root of three.</li></ul>
           <h3>9.3. Mathematical Constants</h3>
-          <p>Established mathematical constants, including the circular constant and the base of the natural logarithm, may also be used.</p>
-          <ul><li><code>π</code></li><li><code>e</code></li></ul>
-          <p>The contents of radicals may be expressed using ordinary DFNS numerical notation.</p>
+          <p>Established mathematical constants, including the circular constant and the base of the natural logarithm, may be used as numerator expressions. They must retain the fractional form:</p>
+          <ul><li><code>π˧1</code></li><li><code>e˧1</code></li></ul>
+          <p>The contents of radicals may be expressed using ordinary DFNS numerical notation. The radical expression is the numerator of a fraction with denominator 1; for example, <code>√(2˧1)˧1</code>. For a real-valued square root, the radicand must be non-negative. For an even-degree root, the radicand must be non-negative; for an odd-degree root, any real radicand is permitted. The root index must be a positive integer greater than 1.</p>
         </section>
 
         <section id="parentheses">
@@ -292,13 +296,13 @@
           <p>The following table provides representative examples of numerical expressions in DFNS.</p>
           <table>
             <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
-            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0˧1</code></td></tr></tbody>
+            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(5×5)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(5×5)</code></td></tr><tr><td>√2</td><td><code>√(2˧1)˧1</code></td></tr><tr><td>√13</td><td><code>√((B+2)˧1)˧1</code></td></tr><tr><td>121</td><td><code>(B^2)˧1</code></td></tr><tr><td>1</td><td><code>1˧1</code></td></tr><tr><td>0</td><td><code>0˧1</code></td></tr></tbody>
           </table>
         </section>
 
         <section id="notes">
           <h2><span class="section-number">12</span> Notes on the Specification</h2>
-          <p>All numerical values, including integers, must be written in fractional form. Integer values always have a denominator of 1; for example, one is written as <code>1˧1</code> and zero as <code>0˧1</code>. Composite integer constructions use prime factorization, with factors written in descending order. Prime integers greater than B are represented by adding B to the difference between the prime and B. These construction rules determine the integer expression used in the numerator or denominator.</p>
+          <p>All numerical values, including integers, rational values, irrational values, and mathematical constants, must be written in fractional form. Integers and irrational expressions use denominator 1. Rational fractions must be reduced, with positive denominators, so each rational value has one canonical fractional form. Composite integers are constructed from their unique prime factorization, with prime factors in descending order and repeated factors compressed into positive-integer powers. A prime integer greater than B is constructed as B plus its positive difference from B. Every recursive component is constructed by the same rules. These rules determine one canonical construction for every non-negative integer.</p>
           <p>The use of radicals and mathematical constants does not guarantee that every real number can be represented by a finite expression. DFNS is therefore understood as a system that extends its fundamental numerical notation through mathematical expressions, without claiming that every real number has a finite DFNS expression.</p>
         </section>
 
@@ -324,9 +328,9 @@
               <tr><td>Multiplication Symbol</td><td><code>×</code></td></tr>
               <tr><td>Division Symbol</td><td>Not used</td></tr>
               <tr><td>Exponentiation Symbol</td><td><code>^</code></td></tr>
-              <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td></tr>
+              <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, with an explicitly specified positive integer index greater than 1</td></tr>
               <tr><td>Negative Numbers</td><td>Prefix minus sign (<code>-</code>)</td></tr>
-              <tr><td>Fractional Form</td><td>Every numerical value is written with a numerator and denominator separated by <code>˧</code>; integers use denominator 1.</td></tr>
+              <tr><td>Fractional Form</td><td>Every numerical value is written as numerator <code>˧</code> denominator. Rational values are reduced; the denominator is positive. Integers, radicals, and constants use denominator 1.</td></tr>
               <tr><td>Integer Construction</td><td>Composite integers use prime factorization; repeated factors are grouped with <code>^</code>, and distinct factors are listed inside parentheses separated by <code>·</code>. Primes greater than B use B plus the difference. Integer values are written over 1.</td></tr>
             </tbody>
           </table>
