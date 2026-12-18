@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFNS | Duodecimal Fractional Numeral System</title>
+  <meta name="description" content="The specification of the Duodecimal Fractional Numeral System (DFNS), a mathematical notation system based on twelve fundamental numerals and fractional expressions.">
+  <meta name="author" content="DFNS">
+  <meta name="theme-color" content="#10243b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DFNS | Duodecimal Fractional Numeral System">
+  <meta property="og:description" content="An alternative numeral system based on twelve fundamental numerals and fractional constructions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --navy: #10243b; --navy-light: #1d3854; --gold: #b69a61;
+      --gold-light: #e8ddc5; --ink: #28323d; --muted: #697581;
+      --paper: #fff; --background: #f5f6f7; --border: #e2e5e8; --surface: #f8f9fa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 36px; }
+    body { margin: 0; background: var(--background); color: var(--ink); font-family: "Source Sans 3", sans-serif; font-size: 16px; line-height: 1.8; }
+    a { color: inherit; }
+    .hero { position: relative; overflow: hidden; background: var(--navy); color: white; padding: 92px 24px 84px; text-align: center; }
+    .hero::before, .hero::after { content: ""; position: absolute; width: 280px; height: 280px; border: 1px solid rgba(182,154,97,.2); border-radius: 50%; pointer-events: none; }
+    .hero::before { top: -175px; left: -100px; }
+    .hero::after { right: -110px; bottom: -190px; }
+    .hero-inner { position: relative; z-index: 1; max-width: 900px; margin: auto; }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; }
+    .hero h1 { margin: 24px 0 12px; font-size: clamp(34px,6vw,58px); line-height: 1.25; letter-spacing: -.035em; }
+    .subtitle { color: #d5dce4; font-size: clamp(15px,2vw,19px); letter-spacing: .035em; }
+    .hero-rule { width: 54px; height: 2px; margin: 30px auto; background: var(--gold); }
+    .hero-description { max-width: 650px; margin: auto; color: #c5ced8; font-size: 15px; }
+    .container { width: min(1100px,calc(100% - 40px)); margin: 48px auto 90px; }
+    .layout { display: grid; grid-template-columns: 235px minmax(0,1fr); gap: 36px; align-items: start; }
+    .toc { position: sticky; top: 24px; padding: 25px 22px; background: var(--paper); border: 1px solid var(--border); border-top: 3px solid var(--gold); }
+    .toc-title { margin: 0 0 17px; color: var(--navy); font-family: "Libre Baskerville",Georgia,serif; font-size: 15px; }
+    .toc ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+    .toc li { padding: 4px 0; }
+    .toc a { text-decoration: none; transition: color .2s; }
+    .toc a:hover { color: var(--gold); }
+    main { min-width: 0; padding: 42px clamp(22px,5vw,58px); background: var(--paper); border: 1px solid var(--border); }
+    .intro { margin-bottom: 42px; padding-bottom: 30px; border-bottom: 1px solid var(--border); }
+    .intro-label { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .intro p { margin-bottom: 0; color: #4e5b67; font-size: 16px; }
+    section { margin: 0 0 52px; scroll-margin-top: 30px; }
+    section:last-child { margin-bottom: 0; }
+    h2 { display: flex; gap: 14px; align-items: baseline; margin: 0 0 22px; padding-bottom: 13px; border-bottom: 1px solid var(--border); color: var(--navy); font-size: clamp(21px,3vw,27px); line-height: 1.4; }
+    .section-number { color: var(--gold); font-family: "Source Sans 3",sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    h3 { margin: 28px 0 12px; color: var(--navy-light); font-size: 17px; line-height: 1.5; }
+    p { margin: 10px 0 16px; }
+    ul, ol { padding-left: 25px; }
+    li { margin: 5px 0; }
+    strong { color: var(--navy); }
+    table { width: 100%; margin: 22px 0; border-collapse: collapse; font-size: 14px; }
+    th { padding: 12px 15px; background: var(--navy); color: white; font-weight: 600; text-align: left; }
+    td { padding: 10px 15px; border-bottom: 1px solid var(--border); }
+    tr:nth-child(even) td { background: var(--surface); }
+    .number-table td:first-child { width: 50%; font-weight: 700; color: var(--navy); font-size: 17px; }
+    .number-table td:last-child { font-variant-numeric: tabular-nums; }
+    .math-block { overflow-x: auto; margin: 22px 0; padding: 22px 18px; background: var(--surface); border-left: 3px solid var(--gold); color: var(--navy); text-align: center; }
+    .math-block mjx-container { max-width: 100%; }
+    .example { margin: 20px 0; padding: 18px 21px; background: var(--surface); border: 1px solid var(--border); }
+    .example-label { display: block; margin-bottom: 8px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    code { padding: 2px 6px; background: #eef1f4; border-radius: 3px; color: var(--navy); font-family: "Source Sans 3",monospace; font-size: .95em; }
+    .example code { font-size: 16px; }
+    .note { margin: 24px 0; padding: 20px 23px; background: #f7f5ef; border-left: 3px solid var(--gold); color: #5e584b; font-size: 14px; }
+    .note strong { color: #77613a; }
+    .specification { margin-top: 28px; border: 1px solid var(--border); }
+    .specification td:first-child { width: 42%; color: var(--muted); font-weight: 600; }
+    .footer { padding: 35px 20px; background: var(--navy); color: #aebbc9; text-align: center; font-size: 12px; letter-spacing: .06em; }
+    .footer strong { display: block; margin-bottom: 8px; color: var(--gold); font-family: "Libre Baskerville",Georgia,serif; font-size: 17px; font-weight: 400; }
+    @media (max-width:760px) {
+      .hero { padding: 70px 22px; }
+      .container { width: min(100% - 24px,650px); margin-top: 20px; }
+      .layout { display: block; }
+      .toc { position: static; margin-bottom: 18px; }
+      .toc ol { columns: 2; column-gap: 24px; }
+      main { padding: 30px 22px; }
+      table { font-size: 13px; }
+      th, td { padding: 9px 10px; }
+    }
+    @media (max-width:420px) {
+      .toc ol { columns: 1; }
+      .hero h1 { font-size: 34px; }
+      h2 { font-size: 20px; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { padding: 45px 20px; print-color-adjust: exact; }
+      .container { width: 100%; margin: 20px auto; }
+      .layout { display: block; }
+      .toc { display: none; }
+      main { border: none; padding: 0; }
+      section { break-inside: avoid; }
+      .footer { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Mathematical Notation System</div>
+      <h1>DFNS</h1>
+      <div class="subtitle">Duodecimal Fractional Numeral System</div>
+      <div class="hero-rule"></div>
+      <p class="hero-description">A numeral system founded upon twelve fundamental numerals, fractional representation, and algebraic construction.</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="layout">
+      <nav class="toc" aria-label="Table of Contents">
+        <h2 class="toc-title">Contents</h2>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#digits">Fundamental Numerals</a></li>
+          <li><a href="#integers">Integer Representation</a></li>
+          <li><a href="#fractions">Fractional Representation</a></li>
+          <li><a href="#fraction-products">Products of Fractions</a></li>
+          <li><a href="#signs">Signs</a></li>
+          <li><a href="#operators">Operators</a></li>
+          <li><a href="#powers">Exponentiation</a></li>
+          <li><a href="#irrationals">Irrational Numbers</a></li>
+          <li><a href="#parentheses">Parentheses and Expressions</a></li>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#notes">Notes on the Specification</a></li>
+          <li><a href="#summary">Specification Summary</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <div class="intro">
+          <div class="intro-label">Formal Specification</div>
+          <p>The <strong>Duodecimal Fractional Numeral System (DFNS)</strong> is a mathematical notation system in which numerical values are constructed through arithmetic expressions rather than conventional positional digit sequences.</p>
+        </div>
+
+        <section id="overview">
+          <h2><span class="section-number">01</span> Overview</h2>
+          <p>The Duodecimal Fractional Numeral System (DFNS) is a numeral system that represents numerical values through the combination of twelve fundamental numerals and algebraic operations, particularly addition, subtraction, and multiplication.</p>
+          <p>Unlike conventional positional numeral systems, in which the value of a digit depends upon its position within a sequence, DFNS is fundamentally based on the construction of numerical expressions.</p>
+          <p>Rational numbers are represented through numerators and denominators, while irrational numbers are expressed using mathematical symbols such as radicals.</p>
+        </section>
+
+        <section id="digits">
+          <h2><span class="section-number">02</span> Fundamental Numerals</h2>
+          <p>DFNS employs twelve fundamental numerals, as listed below.</p>
+          <table class="number-table">
+            <thead><tr><th>Numeral</th><th>Decimal Value</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td></tr><tr><td>3</td><td>3</td></tr><tr><td>4</td><td>4</td></tr><tr><td>5</td><td>5</td></tr><tr><td>6</td><td>6</td></tr><tr><td>7</td><td>7</td></tr><tr><td>8</td><td>8</td></tr><tr><td>9</td><td>9</td></tr><tr><td>A</td><td>10</td></tr><tr><td>B</td><td>11</td></tr>
+            </tbody>
+          </table>
+          <p>These numerals serve as the fundamental units from which numerical expressions are constructed. Multiple fundamental numerals are not concatenated to represent a value.</p>
+        </section>
+
+        <section id="integers">
+          <h2><span class="section-number">03</span> Integer Representation</h2>
+          <h3>3.1. Fundamental Principles</h3>
+          <p>Integers that cannot be represented by a single fundamental numeral are expressed through combinations of fundamental numerals and arithmetic operators.</p>
+          <p>The following priorities govern integer construction:</p>
+          <ol>
+            <li>Multiplicative constructions take precedence.</li>
+            <li>When selecting factors, the largest available value is preferred.</li>
+            <li>Addition is employed when multiplication alone is insufficient.</li>
+            <li>When selecting addends, the largest available value is preferred.</li>
+            <li>The same principles are applied recursively to decomposed values.</li>
+          </ol>
+          <h3>3.2. Integer Construction Rule</h3>
+          <p>Integer construction employs division by the greatest fundamental numeral, B (11), as its basis.</p>
+          <p>Any positive integer (n) is decomposed according to:</p>
+          <div class="math-block">\[ n = 11q + r \qquad (0 \leq r < 11) \]</div>
+          <ul><li>(q): quotient</li><li>(r): remainder</li></ul>
+          <p>If the quotient is 1, multiplication by 1 is omitted. If the remainder is 0, the additive component is omitted.</p>
+          <p>When the quotient exceeds 1, B is multiplied by the quotient. The quotient itself is represented recursively according to the same construction rule.</p>
+          <h3>3.3. Examples</h3>
+          <table>
+            <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
+            <tbody><tr><td>12</td><td><code>B+1</code></td></tr><tr><td>13</td><td><code>B+2</code></td></tr><tr><td>20</td><td><code>B+9</code></td></tr><tr><td>22</td><td><code>B×2</code></td></tr><tr><td>25</td><td><code>B×2+3</code></td></tr><tr><td>36</td><td><code>B×3+3</code></td></tr><tr><td>100</td><td><code>B×9+1</code></td></tr><tr><td>121</td><td><code>B×B</code></td></tr></tbody>
+          </table>
+          <p>Rather than representing values as simple sequences of numerals, this method expresses them as algebraic constructions involving multiplication and addition.</p>
+        </section>
+
+        <section id="fractions">
+          <h2><span class="section-number">04</span> Fractional Representation</h2>
+          <h3>4.1. Fundamental Form</h3>
+          <p>Fractions are represented by separating the numerator and denominator with the symbol <code>˧</code>.</p>
+          <div class="math-block">\[ \frac{a}{b}\quad\longrightarrow\quad a˧b \]</div>
+          <table>
+            <thead><tr><th>Value</th><th>DFNS Representation</th></tr></thead>
+            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>2/5</td><td><code>2˧5</code></td></tr><tr><td>3/4</td><td><code>3˧4</code></td></tr><tr><td>3/25</td><td><code>3˧(B×2+3)</code></td></tr></tbody>
+          </table>
+          <p>Both the numerator and denominator may consist of fundamental numerals or expressions constructed according to the integer representation rules.</p>
+          <h3>4.2. Fraction Reduction</h3>
+          <p>Fractions are, in principle, expressed in their lowest terms.</p>
+          <div class="math-block">\[ 2˧4\quad\longrightarrow\quad1˧2 \]</div>
+          <p>Denominators must be positive and non-zero. Expressions with a denominator of zero are invalid.</p>
+          <h3>4.3. Integers and Zero</h3>
+          <p>Integers are represented directly, without requiring fractional notation.</p>
+          <ul><li><code>0</code>: zero</li><li><code>1</code>: one</li><li><code>B+2</code>: thirteen</li></ul>
+        </section>
+
+        <section id="fraction-products">
+          <h2><span class="section-number">05</span> Products of Fractions</h2>
+          <h3>5.1. The Delimiter <code>·</code></h3>
+          <p>When multiple fractions are written within parentheses, they are separated by the symbol <code>·</code>.</p>
+          <p>This symbol is not itself a multiplication operator. It serves as a delimiter between the elements enclosed within the parentheses. All such elements are multiplied together.</p>
+          <div class="example"><span class="example-label">Example</span><code>(1˧2 · 1˧3)</code><div class="math-block">\[ \frac12\times\frac13=\frac16 \]</div></div>
+          <h3>5.2. Adjacent Parentheses</h3>
+          <p>Two or more parenthesized expressions written consecutively also indicate multiplication.</p>
+          <div class="example"><span class="example-label">Example</span><code>(1˧2)(1˧3)</code><p>This has the same meaning as the product of one-half and one-third.</p></div>
+          <h3>5.3. Distinction from Multiplication</h3>
+          <p>Ordinary multiplication is expressed using <code>×</code>. The two symbols have distinct functions:</p>
+          <ul><li><code>×</code>: multiplication operator.</li><li><code>·</code>: delimiter between fractional elements within parentheses.</li></ul>
+        </section>
+
+        <section id="signs">
+          <h2><span class="section-number">06</span> Signs</h2>
+          <p>Negative numbers are represented by placing a minus sign (<code>-</code>) before the numerical expression.</p>
+          <ul><li><code>-1</code></li><li><code>-1˧2</code></li><li><code>-3˧(B×2+3)</code></li></ul>
+          <p>The negative sign applies to the entire numerical value that follows it.</p>
+        </section>
+
+        <section id="operators">
+          <h2><span class="section-number">07</span> Operators</h2>
+          <p>DFNS employs the following mathematical symbols.</p>
+          <table>
+            <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+            <tbody><tr><td><code>+</code></td><td>Addition</td></tr><tr><td><code>-</code></td><td>Subtraction</td></tr><tr><td><code>×</code></td><td>Multiplication</td></tr><tr><td><code>^</code></td><td>Exponentiation</td></tr><tr><td><code>()</code></td><td>Parentheses</td></tr><tr><td><code>˧</code></td><td>Numerator-denominator separator</td></tr><tr><td><code>·</code></td><td>Delimiter between fractional elements</td></tr></tbody>
+          </table>
+          <p>The division symbol <code>÷</code> is not used in DFNS. Division is represented through fractional notation.</p>
+          <h3>7.1. Order of Operations</h3>
+          <p>Operations are evaluated in the following order:</p>
+          <ol><li>Parentheses</li><li>Radicals</li><li>Exponentiation</li><li>Multiplication</li><li>Addition and subtraction</li></ol>
+          <p>Operations of equal precedence are evaluated from left to right, with the exception of exponentiation, which is right-associative.</p>
+        </section>
+
+        <section id="powers">
+          <h2><span class="section-number">08</span> Exponentiation</h2>
+          <p>Exponentiation is represented by the symbol <code>^</code>. The expression (a^b) denotes a raised to the power of b.</p>
+          <ul><li><code>2^3</code>: two cubed.</li><li><code>B^2</code>: eleven squared.</li><li><code>(B+2)^2</code>: thirteen squared.</li><li><code>2^(-3)</code>: two raised to the power of negative three.</li></ul>
+          <h3>8.1. Fundamental Laws</h3>
+          <div class="math-block">\[ a^0=1\qquad(a\neq0) \] \[ a^1=a \] \[ a^{-n}=\frac{1}{a^n}\qquad(a\neq0) \]</div>
+          <p>Fractional exponents are also permitted.</p>
+          <div class="math-block">\[ a^{1/2}=\sqrt{a} \]</div>
+          <p>Expressions that are not defined as real numbers are excluded from the real-valued interpretation of DFNS.</p>
+        </section>
+
+        <section id="irrationals">
+          <h2><span class="section-number">09</span> Irrational Numbers</h2>
+          <p>Irrational numbers are represented using radicals and other established mathematical symbols.</p>
+          <h3>9.1. Square Roots</h3>
+          <p>Square roots are represented using the symbol <code>√</code>.</p>
+          <ul><li><code>√2</code></li><li><code>√3</code></li><li><code>√(B+2)</code> (√13)</li></ul>
+          <h3>9.2. Other Radicals</h3>
+          <p>For roots of higher degrees, the corresponding index is explicitly indicated.</p>
+          <ul><li><code>∛2</code>: cube root of two.</li><li><code>∜3</code>: fourth root of three.</li></ul>
+          <h3>9.3. Mathematical Constants</h3>
+          <p>Established mathematical constants, including the circular constant and the base of the natural logarithm, may also be used.</p>
+          <ul><li><code>π</code></li><li><code>e</code></li></ul>
+          <p>The contents of radicals may be expressed using ordinary DFNS numerical notation.</p>
+        </section>
+
+        <section id="parentheses">
+          <h2><span class="section-number">10</span> Parentheses and Expressions</h2>
+          <p>Parentheses are used to specify the scope of operations. They may be nested to form more complex expressions.</p>
+          <div class="example"><span class="example-label">Example 1</span><code>((B+2)×2)+3</code></div>
+          <p>Parentheses may also be used within numerators and denominators.</p>
+          <div class="example"><span class="example-label">Example 2</span><code>1˧(B×2+3)</code><div class="math-block">\[ \frac{1}{11\times2+3}=\frac1{25} \]</div></div>
+        </section>
+
+        <section id="examples">
+          <h2><span class="section-number">11</span> Examples</h2>
+          <p>The following table provides representative examples of numerical expressions in DFNS.</p>
+          <table>
+            <thead><tr><th>Decimal Value</th><th>DFNS Representation</th></tr></thead>
+            <tbody><tr><td>1/2</td><td><code>1˧2</code></td></tr><tr><td>1/3</td><td><code>1˧3</code></td></tr><tr><td>1/6</td><td><code>(1˧2 · 1˧3)</code></td></tr><tr><td>1/13</td><td><code>1˧(B+2)</code></td></tr><tr><td>3/25</td><td><code>3˧(B×2+3)</code></td></tr><tr><td>-3/25</td><td><code>-3˧(B×2+3)</code></td></tr><tr><td>√2</td><td><code>√2</code></td></tr><tr><td>√13</td><td><code>√(B+2)</code></td></tr><tr><td>121</td><td><code>B×B</code></td></tr></tbody>
+          </table>
+        </section>
+
+        <section id="notes">
+          <h2><span class="section-number">12</span> Notes on the Specification</h2>
+          <p>The current integer construction rule employs quotient and remainder decomposition based on B = 11.</p>
+          <p>Consequently, although DFNS differs from conventional positional numeral systems in its method of representation, its integer construction principle retains a systematic relationship to the number eleven. This characteristic should be acknowledged as a property of the present specification.</p>
+          <p>Furthermore, the use of radicals and mathematical constants does not guarantee that every real number can be represented by a finite expression. DFNS is therefore understood as a system that extends its fundamental numerical notation through mathematical expressions.</p>
+        </section>
+
+        <section id="summary">
+          <h2><span class="section-number">13</span> Specification Summary</h2>
+          <table class="specification">
+            <tbody>
+              <tr><td>Japanese Name</td><td>12式分数記数法</td></tr>
+              <tr><td>English Name</td><td>Duodecimal Fractional Numeral System</td></tr>
+              <tr><td>Abbreviation</td><td>DFNS</td></tr>
+              <tr><td>Fundamental Numerals</td><td>0–9, A, B</td></tr>
+              <tr><td>Number of Fundamental Numerals</td><td>12</td></tr>
+              <tr><td>Fraction Separator</td><td><code>˧</code></td></tr>
+              <tr><td>Fractional Element Delimiter</td><td><code>·</code></td></tr>
+              <tr><td>Addition Symbol</td><td><code>+</code></td></tr>
+              <tr><td>Subtraction Symbol</td><td><code>-</code></td></tr>
+              <tr><td>Multiplication Symbol</td><td><code>×</code></td></tr>
+              <tr><td>Division Symbol</td><td>Not used</td></tr>
+              <tr><td>Exponentiation Symbol</td><td><code>^</code></td></tr>
+              <tr><td>Radical Symbols</td><td><code>√</code>, <code>∛</code>, <code>∜</code>, etc.</td></tr>
+              <tr><td>Negative Numbers</td><td>Prefix minus sign (<code>-</code>)</td></tr>
+              <tr><td>Fractional Form</td><td>Numerator and denominator separated by <code>˧</code></td></tr>
+              <tr><td>Integer Construction</td><td>Multiplication takes precedence, followed by addition when necessary.</td></tr>
+            </tbody>
+          </table>
+          <div class="note">
+            <strong>Final Statement</strong>
+            <p>This document constitutes the specification of the Duodecimal Fractional Numeral System (DFNS).</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>DFNS</strong>
+    Duodecimal Fractional Numeral System
+    <p>Mathematical Notation System</p>
+  </footer>
+</body>
+</html>
