@@ -146,6 +146,7 @@
           <li><a href="#examples">Examples</a></li>
           <li><a href="#notes">Notes on the Specification</a></li>
           <li><a href="#summary">Specification Summary</a></li>
+          <li><a href="#phonology">Phonology and Pronunciation</a></li>
         </ol>
       </nav>
 
@@ -159,7 +160,7 @@
           <h2><span class="section-number">01</span> Overview</h2>
           <p>The Duodecimal Fractional Numeral System (DFNS) is a numeral system that represents numerical values through the combination of twelve fundamental numerals and algebraic operations, particularly addition, subtraction, and multiplication.</p>
           <p>Unlike conventional positional numeral systems, in which the value of a digit depends upon its position within a sequence, DFNS is fundamentally based on the construction of numerical expressions.</p>
-          <p>Rational numbers are represented through numerators and denominators, while irrational numbers are expressed using mathematical symbols such as radicals.</p>
+          <p>Rational numbers are represented through numerators and denominators. Algebraic irrational numbers are identified by their minimal polynomials and selected real roots; transcendental numbers use established mathematical notation.</p>
         </section>
 
         <section id="digits">
@@ -198,7 +199,7 @@
         <section id="fractions">
           <h2><span class="section-number">04</span> Fractional Representation</h2>
           <h3>4.1. Fundamental Form</h3>
-          <p>Every numerical value, including zero and all integers, is represented by separating the numerator and denominator with the symbol <code>˧</code>. The denominator of an integer is always 1.</p>
+          <p>Every nonzero numerical value, including all integers, is represented by separating the numerator and denominator with the symbol <code>˧</code>. The denominator of an integer is always 1. Zero is the sole exception and is written simply as <code>0</code>.</p>
           <div class="math-block">\[ \frac{a}{b}\quad\longrightarrow\quad a˧b \qquad n\in\mathbb{Z}:\quad n\longrightarrow n˧1 \]</div>
           <table>
             <thead><tr><th>Value</th><th>DFNS Representation</th></tr></thead>
@@ -221,7 +222,7 @@
         <section id="fraction-products">
           <h2><span class="section-number">05</span> Products of Fractions</h2>
           <h3>5.1. The Product Separator <code>·</code></h3>
-          <p>The symbol <code>·</code> is permitted only inside one pair of parentheses that encloses a product list. A product list contains at least two complete numerical expressions, separated by <code>·</code>. Each item is one factor, and the value of the list is the product of its factors. Thus, <code>(a·b·c)</code> means <code>a×b×c</code>. The parentheses are mandatory; <code>a·b</code> outside them is invalid.</p>
+          <p>The symbol <code>·</code> is permitted only inside one pair of parentheses that encloses a product list. A product list contains at least two complete numerical expressions, separated by <code>·</code>. Each item is one factor, and the value of the list is the product of its factors. Thus, <code>(a·b·c)</code> means <code>a×b×c</code>. The parentheses are mandatory; <code>a·b</code> outside them is invalid. No spaces are written before or after <code>·</code>.</p>
           <p>The separator <code>·</code> is a compact notation for a product list, not a general arithmetic operator. Use <code>×</code> for multiplication in ordinary expressions. A product list may contain integer expressions or fractional expressions, but every item must be a complete expression. A product list is an expression form and need not be the canonical reduced fraction for its value.</p>
           <div class="example"><span class="example-label">Examples</span><code>(5^4·2^4)˧1</code><p>This means <code>(5^4×2^4)˧1</code>, with the two powers multiplied to form the numerator.</p><code>(1˧2·1˧3)</code><p>This means <code>(1˧2)×(1˧3)</code>.</p></div>
           <div class="example"><span class="example-label">Example</span><code>(1˧2·1˧3)</code><div class="math-block">\[ \frac12\times\frac13=\frac16 \]</div></div>
@@ -335,13 +336,63 @@
               <tr><td>Fractional Form</td><td>Every numerical value is written as numerator <code>˧</code> denominator. Rational values are reduced; the denominator is positive. Integers and irrational expressions use denominator 1.</td></tr>
               <tr><td>Algebraic Irrationals</td><td>Represented by a normalized minimal polynomial and the selected real root's position in increasing order.</td></tr>
               <tr><td>Transcendental Numbers</td><td>Unique representation is not required. The shortest equivalent valid expression using established mathematical notation is preferred; no new symbols are introduced.</td></tr>
-              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; repeated factors are grouped with <code>^</code>, and distinct factors are listed inside parentheses separated by <code>·</code>. Primes greater than B use B plus the difference. Integer values are written over 1.</td></tr>
+              <tr><td>Integer Construction</td><td>Composite integers use prime factorization; repeated factors are grouped with <code>^</code>, and distinct factors are listed inside parentheses separated by <code>·</code>. Primes greater than B use B plus the difference. Integer values are written over 1, except zero, which is written <code>0</code>.</td></tr>
+              <tr><td>Pronunciation</td><td>Every DFNS symbol is read as exactly one syllable. Pronunciation is documented in IPA only. Parentheses are pronounced as distinct opening and closing symbols.</td></tr>
             </tbody>
           </table>
           <div class="note">
             <strong>Final Statement</strong>
             <p>This document constitutes the specification of the Duodecimal Fractional Numeral System (DFNS).</p>
           </div>
+        </section>
+
+        <section id="phonology">
+          <h2><span class="section-number">14</span> Phonology and Pronunciation</h2>
+          <p>Every DFNS symbol has one fixed pronunciation consisting of exactly one syllable. This applies to all twelve fundamental numerals, the fraction separator, arithmetic operators, radical symbols, the product-list separator, exponentiation, and both parentheses. Symbols are pronounced individually in written order. Parentheses are pronounced and must not be omitted in speech.</p>
+          <p>The pronunciation system is based on Latin phonology. The table below gives the complete pronunciation inventory in IPA. IPA is the sole written form used to document pronunciation; no alternative romanized readings or etymological explanations form part of this specification.</p>
+          <h3>14.1. Fundamental Numerals</h3>
+          <table>
+            <thead><tr><th>Symbol</th><th>IPA</th></tr></thead>
+            <tbody>
+              <tr><td><code>0</code></td><td>/pa/</td></tr>
+              <tr><td><code>1</code></td><td>/te/</td></tr>
+              <tr><td><code>2</code></td><td>/ki/</td></tr>
+              <tr><td><code>3</code></td><td>/fo/</td></tr>
+              <tr><td><code>4</code></td><td>/su/</td></tr>
+              <tr><td><code>5</code></td><td>/ma/</td></tr>
+              <tr><td><code>6</code></td><td>/ne/</td></tr>
+              <tr><td><code>7</code></td><td>/lo/</td></tr>
+              <tr><td><code>8</code></td><td>/ri/</td></tr>
+              <tr><td><code>9</code></td><td>/wa/</td></tr>
+              <tr><td><code>A</code></td><td>/ju/</td></tr>
+              <tr><td><code>B</code></td><td>/he/</td></tr>
+            </tbody>
+          </table>
+          <h3>14.2. Operators and Delimiters</h3>
+          <table>
+            <thead><tr><th>Symbol</th><th>IPA</th></tr></thead>
+            <tbody>
+              <tr><td><code>˧</code></td><td>/brak/</td></tr>
+              <tr><td><code>+</code></td><td>/drum/</td></tr>
+              <tr><td><code>-</code></td><td>/glos/</td></tr>
+              <tr><td><code>×</code></td><td>/kʷet/</td></tr>
+              <tr><td><code>·</code></td><td>/gnal/</td></tr>
+              <tr><td><code>^</code></td><td>/skor/</td></tr>
+              <tr><td><code>√</code></td><td>/spen/</td></tr>
+              <tr><td><code>∛</code></td><td>/stul/</td></tr>
+              <tr><td><code>∜</code></td><td>/plad/</td></tr>
+              <tr><td><code>(</code></td><td>/klum/</td></tr>
+              <tr><td><code>)</code></td><td>/flor/</td></tr>
+            </tbody>
+          </table>
+          <h3>14.3. Pronunciation Rules</h3>
+          <ul>
+            <li>Each symbol corresponds to one syllable, with no added syllables.</li>
+            <li>Each symbol is pronounced in the order in which it appears in the written expression.</li>
+            <li>Parentheses are always pronounced: the opening and closing parentheses have different pronunciations.</li>
+            <li>The pronunciation of a symbol does not change according to its mathematical function or position.</li>
+            <li>Pronunciation is recorded in IPA only.</li>
+          </ul>
         </section>
       </main>
     </div>
